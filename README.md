@@ -1,0 +1,73 @@
+<p align="center"><img src="assets/icon-256.png" width="128" alt="Clipsight icon"></p>
+
+<h1 align="center">Clipsight</h1>
+
+<p align="center">Clipboard history for the Mac menu bar. Everything you copy, kept and found again in a second.</p>
+
+<p align="center">
+  <a href="https://github.com/doubando/clipsight/releases/latest"><b>Download for free</b></a> ·
+  <a href="https://doubando.gumroad.com/l/clipsight"><b>Buy Pro ($19, one time)</b></a>
+</p>
+
+![Search your clipboard history](assets/search.png)
+
+Press **⌥⌘C**, type a word, press **Return** to paste. Clipsight saves text, images and files you copy in Finder, and finds them again by any word in them.
+
+## Features
+
+- **Search that keeps up.** Type several words and every item with any of them shows up, best matches first, with a count of each hit. Match case, whole word and regex when you need them.
+- **Files and their contents.** Files copied in Finder are kept with their location. Pro also searches inside Word, Excel, PowerPoint, PDF and text files.
+- **Large preview** with find in item and text size controls.
+- **Pins** for the snippets you paste every day.
+- **Colour tags.** Name them, tag by hand or tag everything from one app automatically, then filter with ⌥1 to ⌥7.
+- **Select and combine.** Tick a few items and paste them together, or merge them into one new item.
+- **Clean up text.** Remove formatting, hyperlinks or every URL before you paste.
+- **Hidden tab** behind a 4-digit PIN for tokens and keys.
+- **Import** your zsh or bash history, or a document split into lines.
+
+![Search inside copied files](assets/files.png)
+
+## Free and Pro
+
+| | Free | Pro |
+|---|---|---|
+| Clipboard history | Last 30 days | Unlimited |
+| Search, tags, pins, preview, combine | ✓ | ✓ |
+| Search inside copied files | | ✓ |
+| iCloud sync between your Macs | | ✓ |
+| Backup and restore, daily automatic backups | | ✓ |
+| Themes: Midnight, Graphite, Paper | | ✓ |
+| Custom keyboard shortcuts | | ✓ |
+| New features | Bug fixes | ✓ |
+
+Free has no time limit. Older items are not deleted on Free: they stay saved for a year and come back when you enter a Pro key.
+
+**Pro is $19, one time, no subscription.** [Buy it on Gumroad](https://doubando.gumroad.com/l/clipsight). One key works on 2 of your Macs.
+
+![Select and combine](assets/combine.png)
+
+## Install
+
+1. Download **Clipsight-x.y.z.dmg** from [Releases](https://github.com/doubando/clipsight/releases/latest) and drag Clipsight into Applications.
+2. Open Clipsight. macOS says it can't check the app for malicious software. Click **Done**.
+3. Open **System Settings > Privacy & Security**, scroll down to the message about Clipsight and click **Open Anyway**. You only do this once. macOS asks because Clipsight is not notarized by Apple yet.
+4. To paste straight into other apps, allow Clipsight in **System Settings > Privacy & Security > Accessibility**.
+5. Press **⌥⌘C**.
+
+To activate Pro, open **Clipsight > Settings > Pro**, paste the key from your Gumroad receipt and click **Activate**.
+
+Clipsight checks this page for new versions (Settings > General > Updates).
+
+## Requirements
+
+macOS 13 Ventura or later, Apple silicon or Intel.
+
+## Privacy
+
+No account, no tracking, no server. Your history is saved on your Mac in `~/Library/Application Support/Clipsight`. Copies that password managers mark as concealed are never saved. Clipsight goes online only to check your license key and for new versions. iCloud sync (Pro) uses a folder in your own iCloud Drive.
+
+## Help
+
+Found a bug or have an idea? [Open an issue](https://github.com/doubando/clipsight/issues). Pro license questions: reply to your Gumroad receipt email.
+
+This repository holds releases and the website. The source code is not public.
