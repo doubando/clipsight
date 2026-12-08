@@ -42,7 +42,7 @@ Press **⌥⌘C**, type a word, press **Return** to paste. Clipsight saves text,
 
 Free has no time limit. Older items are not deleted on Free: they stay saved for a year and come back when you enter a Pro key.
 
-**Pro is $19, one time, no subscription.** [Buy it on Gumroad](https://doubando.gumroad.com/l/clipsight). One key works on 2 of your Macs.
+**Pro is $19, one time, no subscription.** [Buy it on Gumroad](https://doubando.gumroad.com/l/clipsight). One key works on 3 of your Macs.
 
 ![Select and combine](assets/combine.png)
 

@@ -3,7 +3,7 @@ Copyright (c) 2026 Clipsight. All rights reserved.
 
 Clipsight is free to download and use. The Pro features require a paid
 license key, sold at https://doubando.gumroad.com/l/clipsight. One key may
-be used on up to 2 Macs owned by the person who bought it.
+be used on up to 3 Macs owned by the person who bought it.
 
 You may not resell, redistribute, modify, decompile or reverse engineer
 Clipsight, or remove or bypass its license check.
