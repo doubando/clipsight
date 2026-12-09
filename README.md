@@ -22,7 +22,9 @@ Press **⌥⌘C**, type a word, press **Return** to paste. Clipsight saves text,
 - **Colour tags.** Name them, tag by hand or tag everything from one app automatically, then filter with ⌥1 to ⌥7.
 - **Select and combine.** Tick a few items and paste them together, or merge them into one new item.
 - **Clean up text.** Remove formatting, hyperlinks or every URL before you paste.
-- **Hidden tab** behind a 4-digit PIN for tokens and keys.
+- **Hidden tab** (Pro) behind a 4-digit PIN for tokens and keys.
+- **Most used tab** (Pro) for the clips you pick.
+- **Rich text editing** (Pro): bold, colour and fonts.
 - **Import** your zsh or bash history, or a document split into lines.
 
 ![Search inside copied files](assets/files.png)
@@ -35,7 +37,11 @@ Press **⌥⌘C**, type a word, press **Return** to paste. Clipsight saves text,
 | Search, tags, pins, preview, combine | ✓ | ✓ |
 | Search inside copied files | | ✓ |
 | iCloud sync between your Macs | | ✓ |
-| Backup and restore, daily automatic backups | | ✓ |
+| Backup and restore, automatic daily, weekly or monthly | | ✓ |
+| Hide clips behind a PIN | | ✓ |
+| Most used tab | | ✓ |
+| Rich text editing | | ✓ |
+| Keep chosen items off iCloud | | ✓ |
 | Themes: Midnight, Graphite, Paper | | ✓ |
 | Custom keyboard shortcuts | | ✓ |
 | New features | Bug fixes | ✓ |
