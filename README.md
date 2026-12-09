@@ -33,10 +33,13 @@ Press **⌥⌘C**, type a word, press **Return** to paste. Clipsight saves text,
 
 | | Free | Pro |
 |---|---|---|
-| Clipboard history | Last 30 days | Unlimited |
-| Search, tags, pins, preview, combine | ✓ | ✓ |
+| Clipboard history | Last 30 days | Unlimited, or your choice |
+| Search, filters, tags, pins, Most copied, preview, combine, save to file | ✓ | ✓ |
+| Plain text editing, remove formatting and links | ✓ | ✓ |
+| Update checks and in-app install | ✓ | ✓ |
 | Search inside copied files | | ✓ |
 | iCloud sync between your Macs | | ✓ |
+| Mac name on each synced item | | ✓ |
 | Backup and restore, automatic daily, weekly or monthly | | ✓ |
 | Hide clips behind a PIN | | ✓ |
 | Most used tab | | ✓ |
