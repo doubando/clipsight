@@ -45,7 +45,7 @@ Press **⌥⌘C**, type a word, press **Return** to paste. Clipsight saves text,
 | Most used tab | | ✓ |
 | Rich text editing | | ✓ |
 | Keep chosen items off iCloud | | ✓ |
-| Themes: Midnight, Graphite, Paper | | ✓ |
+| 5 themes, each with its own style: Midnight, Graphite, Paper, Blossom, Forest | | ✓ |
 | Custom keyboard shortcuts | | ✓ |
 | New features | Bug fixes | ✓ |
 
