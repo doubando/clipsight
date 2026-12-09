@@ -235,7 +235,7 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
     </div>
     <div class="plist">
       <div><b>Skips passwords</b><span>Copies that password managers mark as concealed are never saved.</span></div>
-      <div><b>Hidden items behind a PIN</b><span>Move tokens and keys to the Hidden tab. They stay out of the list and out of search.</span></div>
+      <div><b>Hidden items behind a PIN</b><span>With Pro, move tokens and keys to the Hidden tab. They stay out of the list and out of search.</span></div>
       <div><b>Sync through your own iCloud Drive</b><span>Pro sync uses a folder in your iCloud Drive. Nothing passes through our servers, because there are none.</span></div>
     </div>
   </div>
@@ -255,18 +255,18 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
           <li>Filter by type: text, images, files, links and emails</li>
           <li>Colour tags on one item, a selection, or a whole app</li>
           <li>Pin clips to the top</li>
-          <li>Edit existing clips</li>
+          <li>Edit existing clips (plain text)</li>
           <li>Remove formatting, hyperlinks or all URLs</li>
-          <li>Hide sensitive clips behind a PIN</li>
           <li>Most copied clips, with a count on each</li>
           <li>Select several to paste, combine, pin or delete</li>
           <li>Save clips to a file</li>
-          <li>Large preview with find inside the item</li>
+          <li>Opens in a large preview with find inside the item</li>
           <li>Import shell history and documents</li>
           <li>Auto-paste and daily update checks</li>
           <li class="no">Search inside copied files</li>
           <li class="no">iCloud sync</li>
           <li class="no">Backup and restore</li>
+          <li class="no">Hidden clips and Most used tab</li>
         </ul>
         <a class="btn line" href="https://github.com/doubando/clipsight/releases/latest">Download for free</a>
       </div>
@@ -278,7 +278,11 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
           <li>Unlimited history</li>
           <li>Search inside copied Word, Excel, PDF and text files</li>
           <li>iCloud sync between your Macs, showing which Mac copied each item</li>
-          <li>Backup and restore, with daily automatic backups</li>
+          <li>Backup and restore, automatic daily, weekly or monthly</li>
+          <li>Hide sensitive clips behind a PIN</li>
+          <li>Most used tab for the clips you pick</li>
+          <li>Rich text editing: bold, colour, fonts</li>
+          <li>Keep chosen items off iCloud</li>
           <li>All new features as they ship</li>
           <li>One key for up to 3 of your Macs</li>
           <li>Pro themes: Midnight, Graphite and Paper</li>
@@ -341,11 +345,11 @@ const feats = [
   ['pin','Pins','Keep the snippets you paste every day at the top with <kbd>⌘P</kbd>.'],
   ['tag','Colour tags','Tag items by hand or tag everything from one app automatically, then filter with <kbd>⌥1</kbd> to <kbd>⌥7</kbd>.'],
   ['stack','Select several, combine','Tick a few items and paste them together, or combine them into one new item.'],
-  ['wand','Clean up text','Remove formatting, hyperlinks or every URL before you paste. Edit any item in place.'],
+  ['wand','Clean up text','Remove formatting, hyperlinks or every URL before you paste. Edit any item in place, with bold, colour and fonts on Pro.'],
   ['filter','Filter by type','Show only text, images, files, links or emails with <kbd>⌥T</kbd>.'],
   ['chart','Most copied','Every clip shows how many times you copied it. The Most copied tab puts your favourites first.'],
   ['save','Save to file','Save any clip with <kbd>⌘S</kbd>: text as .txt, images as .png, files as a copy.'],
-  ['lock','Hidden tab','Keep sensitive items behind a 4-digit PIN, out of the normal list.'],
+  ['lock','Hidden tab','Pro keeps sensitive items behind a 4-digit PIN, out of the normal list. Pro also adds a Most used tab for the clips you pick.'],
   ['term','Shell history import','Bring in your zsh or bash history, or a document split into lines, and search it like anything you copied.']
 ];
 document.getElementById('grid').innerHTML = feats.map(([i,t,d]) =>
