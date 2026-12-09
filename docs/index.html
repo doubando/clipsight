@@ -116,6 +116,23 @@ mark{background:#ffe066;color:#1d1838;border-radius:3px;padding:0 1px}
 .flash{color:var(--deep2);font-weight:600}
 .sync{display:inline-flex;align-items:center;gap:6px;color:#1f5fd6;font-weight:600}
 .sync svg{width:15px;height:15px}
+.seg b svg{width:12px;height:12px;vertical-align:-1px}
+.seg b.lk{padding:3px 7px;color:#8c87a8}
+.prev .big{font:500 22px/1.45 Inter,sans-serif;color:#1d1838;white-space:pre-wrap;margin:0}
+.prev .hint{font-size:12px;color:#8c87a8}
+.tb{display:flex;flex-wrap:wrap;gap:4px;align-items:center;border:1px solid #e6e3f2;border-radius:8px;padding:5px 6px;font-size:12px}
+.tb b{min-width:24px;height:24px;display:inline-grid;place-items:center;border-radius:5px;color:#4b4668;padding:0 5px;font-weight:600}
+.tb b.on{background:#dbe7ff;color:#1f4fb8}
+.tb .sw{width:14px;height:14px;border-radius:50%;display:inline-block;margin:0 2px;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+.tb .sw.on{box-shadow:0 0 0 2px #fff,0 0 0 3.5px #1f4fb8}
+.tb .sel{border:1px solid #e6e3f2;border-radius:5px;padding:2px 8px;color:#4b4668}
+.tb .pro{margin-left:auto;font:700 10px Inter,sans-serif;background:#ffb43a;color:#1d1838;border-radius:999px;padding:2px 7px}
+.ed{border:1px solid #e6e3f2;border-radius:8px;padding:12px 14px;font-size:15px;line-height:1.6;background:#fff;min-height:120px}
+.ed .save{display:flex;justify-content:flex-end;gap:6px;margin-top:10px}
+.ed .save span{font-size:12px;padding:3px 10px;border-radius:6px;background:#efedf8;color:#4b4668}
+.ed .save span.go{background:var(--deep2);color:#fff}
+.star{color:#ffb43a;margin-right:6px}.row.sel .star{color:#ffd84d}
+.mac{display:inline-flex;align-items:center;gap:4px}.mac svg{width:12px;height:12px}
 .hero-pad{height:150px}
 /* features */
 .features{padding-top:180px}
@@ -209,7 +226,7 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
           <div class="p-search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9a95b5" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span id="q"></span><span class="caret"></span></div>
           <div class="opt" aria-hidden="true"><b>Aa</b><b>ab</b><b>.*</b></div>
           <span id="hx"></span>
-          <div class="seg" aria-hidden="true"><b class="on">Recent</b><b>Most copied</b><b>Hidden</b></div>
+          <div class="seg" aria-hidden="true" id="seg"></div>
         </div>
         <div class="legend" id="legend"></div>
         <div class="p-body" id="body"></div>
@@ -380,12 +397,13 @@ function row(r, i, words){
   const cls = ['row', r.sel ? 'sel' : '', r.mk ? 'mk' : ''].join(' ');
   const lead = r.ck !== undefined ? `<span class="ck${r.ck ? ' on' : ''}">${r.ck || ''}</span>` : `<span class="n">${i < 9 ? i + 1 : ''}</span>`;
   const dots = `<span class="dots">${(r.tags || []).map(c => `<i style="background:${C[c]}"></i>`).join('')}</span>`;
+  const star = r.star ? '<span class="star">★</span>' : '';
   const main = r.code ? `<code>${hl(r.text, words)}</code>` : hl(r.text, words);
   const inside = r.inside ? '<span class="inside">found inside</span>' : '';
   const sub = r.sub ? `<div class="s">${hl(r.sub, words)}</div>` : '';
   const badge = r.hits ? `<span class="badge">⌕ ${r.hits}</span>` : '';
-  const from = r.from ? `<span class="from">from ${esc(r.from)}</span>` : '';
-  return `<div class="${cls}">${lead}${dots}<div class="t"><div class="l">${r.icon || ''}${main}${inside}</div>${sub}</div><div class="m">${badge}${from}<span>${esc(r.when)}</span><span>${esc(r.app)}</span></div></div>`;
+  const from = r.from ? `<span class="from mac"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>${esc(r.from)}</span>` : '';
+  return `<div class="${cls}">${lead}${dots}<div class="t"><div class="l">${star}${r.icon || ''}${main}${inside}</div>${sub}</div><div class="m">${badge}${from}<span>${esc(r.when)}</span><span>${esc(r.app)}</span></div></div>`;
 }
 const doc = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-2px;margin-right:6px"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>';
 const cloud = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 18h10a4 4 0 0 0 .5-7.97A6 6 0 0 0 6 9.5 4.25 4.25 0 0 0 7 18z"/><path d="M9.5 13.5l2 2 3.5-3.5"/></svg>';
@@ -399,6 +417,16 @@ const scenes = [
       {text:'ssh -L 5432:db.internal:5432 bastion', code:1, tags:['blue'], when:'yesterday', app:'iTerm', hits:1},
       {text:'Remember: rotate the ssh keys on Friday', tags:['red'], when:'3 days', app:'Notes', hits:1}],
     foot:() => '<span class="main">5 matches in 4 items</span><span>⌥C case &nbsp; ⌥W word &nbsp; ⌥R regex</span>' },
+  { tab:'Large preview', query:'', words:[], wide:1,
+    cap:'The history opens with a large preview, so long notes and code are easy to read. Press Space or Esc for the compact view.',
+    rows:[
+      {text:'Meeting moved to Thursday 3 pm, same room. Bring the Q3 numbers and the new pricing slides.', tags:['red'], when:'3 min', app:'Slack', sel:1},
+      {text:'ssh deploy@10.0.4.12 -p 2222', code:1, tags:['blue'], when:'1 h', app:'Terminal'},
+      {text:'https://grafana.internal/d/api-latency', when:'4 h', app:'Safari'},
+      {text:'Remember: rotate the ssh keys on Friday', tags:['red'], when:'3 days', app:'Notes'}],
+    preview:() => `<p class="big">Meeting moved to Thursday 3 pm, same room.\nBring the Q3 numbers and the new pricing slides.</p>
+      <div class="find">Find in this item<span style="margin-left:auto">A− &nbsp; A+</span></div>`,
+    foot:() => '<span class="main">Large preview</span><span>Space or Esc: normal view</span>' },
   { tab:'Search inside files', query:'invoice 2047', words:['invoice','2047'], wide:1,
     cap:'Copied a file in Finder? Clipsight reads Word, Excel, PowerPoint, PDF and text files, so you find them by what is inside.',
     rows:[
@@ -418,6 +446,26 @@ const scenes = [
       {text:'https://grafana.internal/d/api-latency', tags:['blue'], when:'4 h', app:'Safari'},
       {text:'pg_dump -Fc app_prod > prod.dump', code:1, tags:['blue'], when:'yesterday', app:'Terminal'}],
     foot:() => '<span class="main">Showing Servers only</span><span>Everything from Terminal is tagged Servers automatically</span>' },
+  { tab:'Text editing', query:'', words:[], wide:1, steps:2, pro:1,
+    cap:'Pro: press ⌘E to edit any clip with bold, italic, underline, colour, font and size. It pastes with its formatting.',
+    rows:[
+      {text:'Thanks for your order! Your invoice is attached.', tags:['green'], when:'10 min', app:'Mail', sel:1},
+      {text:'Invoice 2047 sent, waiting for payment', when:'2 weeks', app:'Mail'},
+      {text:'Weekly standup notes', when:'1 h', app:'Notes'}],
+    preview:k => `<div class="tb"><b class="${k?'on':''}">B</b><b><i>I</i></b><b class="${k?'on':''}"><u>U</u></b><b><s>S</s></b>
+      <span class="sw" style="background:#1d1838"></span><span class="sw${k?' on':''}" style="background:#3b82f6"></span><span class="sw" style="background:#e5484d"></span><span class="sw" style="background:#2fb36b"></span>
+      <span class="sel">Avenir Next</span><span class="sel">16</span><span class="pro">PRO</span></div>
+      <div class="ed">${k ? '<b style="color:#3b82f6"><u>Thanks for your order!</u></b> Your invoice is attached.' : 'Thanks for your order! Your invoice is attached.'}
+      <div class="save"><span>Cancel</span><span class="go">Save</span></div></div>`,
+    foot:k => k ? '<span class="flash">Saved with formatting</span><span class="sp">Pastes as rich text in Mail, Pages and Word</span>' : '<span class="main">Editing</span><span>⌘B bold &nbsp; ⌘I italic &nbsp; ⌘U underline</span>' },
+  { tab:'Most used', query:'', words:[], seg:2, pro:1,
+    cap:'Pro: keep the clips you reach for most in their own tab. Press ⌘U to add one, and Tab to switch tabs.',
+    rows:[
+      {text:'Best regards,\nSara', star:1, tags:['green'], when:'today', app:'Mail', sel:1},
+      {text:'kubectl get pods -A -o wide', code:1, star:1, tags:['blue'], when:'2 days', app:'Terminal'},
+      {text:'https://doubando.gumroad.com/l/clipsight', star:1, when:'1 week', app:'Safari'},
+      {text:'Riyadh office: King Fahd Rd, Tower B, floor 12', star:1, tags:['purple'], when:'2 weeks', app:'Notes'}],
+    foot:() => '<span class="main">4 items in Most used</span><span>⌘U add or remove &nbsp; Tab switch tabs</span>' },
   { tab:'Select and combine', query:'', words:[], steps:2,
     cap:'Tick a few items and paste them together, or combine them into one new item, in the order you picked them.',
     rows:k => {
@@ -462,7 +510,9 @@ function paint(i, k, typed, anim){
   $('legend').style.display = sc.legend ? '' : 'none';
   const body = $('body');
   body.className = 'p-body' + (sc.wide ? ' wide' : '') + (anim ? ' anim' : '');
-  body.innerHTML = `<div class="rows">${shown.map((r,j) => row(r,j,words)).join('')}</div>` + (sc.wide ? `<div class="prev">${sc.preview()}</div>` : '');
+  body.innerHTML = `<div class="rows">${shown.map((r,j) => row(r,j,words)).join('')}</div>` + (sc.wide ? `<div class="prev">${sc.preview(k)}</div>` : '');
+  const lock = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+  $('seg').innerHTML = ['Recent','Most copied','★ Most used'].map((t,j) => `<b class="${(sc.seg||0)===j?'on':''}">${t}</b>`).join('') + `<b class="lk" title="Hidden">${lock}</b>`;
   $('foot').innerHTML = sc.foot(k);
 }
 function clear(){ timers.forEach(clearTimeout); timers = []; }
