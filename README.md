@@ -40,17 +40,12 @@ Press **⌥⌘C**, type a word, press **Return** to paste. Clipsight saves text,
 | Search, filters, tags, pins, Most copied | ✓ | ✓ |
 | Plain text editing, rename, combine, save to file | ✓ | ✓ |
 | Updates | ✓ | ✓ |
-| Annotate images | | ✓ |
-| Search text in images | | ✓ |
+| Search text and annotate images | | ✓ |
 | Search inside files | | ✓ |
 | Text formatting | | ✓ |
-| iCloud sync | | ✓ |
-| Sync copied files | | ✓ |
-| Keep items off iCloud | | ✓ |
-| Backup and restore | | ✓ |
-| Automatic backups | | ✓ |
-| Hidden clips | | ✓ |
-| Most used tab | | ✓ |
+| iCloud sync between your devices | | ✓ |
+| Backup, restore and automatic backups | | ✓ |
+| Hidden clips and Most used | | ✓ |
 | Pro themes | | ✓ |
 | Custom shortcuts | | ✓ |
 | New features | Bug fixes | ✓ |
