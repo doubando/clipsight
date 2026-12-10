@@ -132,6 +132,30 @@ mark{background:#ffe066;color:#1d1838;border-radius:3px;padding:0 1px}
 .ed .save span{font-size:12px;padding:3px 10px;border-radius:6px;background:#efedf8;color:#4b4668}
 .ed .save span.go{background:var(--deep2);color:#fff}
 .star{color:#ffb43a;margin-right:6px}.row.sel .star{color:#ffd84d}
+
+.an-tb{display:flex;flex-wrap:wrap;gap:3px;align-items:center;border:1px solid #e6e3f2;border-radius:8px;padding:4px 6px;font-size:12px;color:#4b4668}
+.an-tb i{font-style:normal;min-width:22px;height:22px;display:inline-grid;place-items:center;border-radius:5px}
+.an-tb i.on{background:#dbe7ff;color:#1f4fb8}
+.an-tb .sw{width:13px;height:13px;border-radius:50%;margin:0 1px;display:inline-block}
+.an-tb .sw.on{box-shadow:0 0 0 2px #fff,0 0 0 3.5px #1f4fb8}
+.an-tb .dv{width:1px;height:16px;background:#e6e3f2;margin:0 4px}
+.an-tb .pro{margin-left:auto;font:700 10px Inter,sans-serif;background:#ffb43a;color:#1d1838;border-radius:999px;padding:2px 7px}
+.canvas{position:relative;border-radius:8px;overflow:hidden;border:1px solid #e6e3f2;background:#eef1f7;aspect-ratio:16/10}
+.shot{position:absolute;inset:8% 8%;background:#fff;border-radius:8px;box-shadow:0 6px 18px rgba(20,20,60,.12);padding:10px 12px;font-size:11px;color:#3b3755;display:grid;gap:6px;align-content:start}
+.shot .bar{display:flex;gap:4px}.shot .bar b{width:7px;height:7px;border-radius:50%;background:#ff5f57}.shot .bar b:nth-child(2){background:#febc2e}.shot .bar b:nth-child(3){background:#28c840}
+.shot h5{margin:2px 0 0;font:700 12px Manrope,sans-serif;color:#1d1838}
+.shot .fld{border:1px solid #e3e1ee;border-radius:5px;padding:4px 6px;font:10.5px ui-monospace,Menlo,monospace;display:flex;justify-content:space-between;gap:6px}
+.shot .btnx{justify-self:start;background:#3b82f6;color:#fff;border-radius:5px;padding:4px 10px;font-weight:600}
+.pix{position:absolute;border-radius:3px;opacity:0;background:repeating-conic-gradient(#9aa3b8 0 25%,#c4cad8 0 50%) 0 0/7px 7px}
+.ann{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.ann .d{stroke-dasharray:400;stroke-dashoffset:400}
+.canvas .fx{opacity:0}
+.canvas.go .ann .d{animation:drawl .7s ease forwards}
+.canvas.go .fx,.canvas.go .pix{animation:fadein .35s ease forwards}
+.canvas.go .a1{animation-delay:.1s!important}.canvas.go .a2{animation-delay:.8s!important}.canvas.go .a3{animation-delay:1.5s!important}.canvas.go .a4{animation-delay:2.1s!important}.canvas.go .a5{animation-delay:2.6s!important}
+@keyframes drawl{to{stroke-dashoffset:0}}
+@keyframes fadein{to{opacity:1}}
+@media (prefers-reduced-motion: reduce){.ann .d{stroke-dashoffset:0}.canvas .fx,.pix{opacity:1}}
 .mac{display:inline-flex;align-items:center;gap:4px}.mac svg{width:12px;height:12px}
 .hero-pad{height:150px}
 /* features */
@@ -443,6 +467,38 @@ const scenes = [
       {text:'https://grafana.internal/d/api-latency', tags:['blue'], when:'4 h', app:'Safari'},
       {text:'pg_dump -Fc app_prod > prod.dump', code:1, tags:['blue'], when:'yesterday', app:'Terminal'}],
     foot:() => '<span class="main">Showing Servers only</span><span>Everything from Terminal is tagged Servers automatically</span>' },
+  { tab:'Annotate images', query:'', words:[], wide:1, steps:2, pro:1,
+    cap:'Pro: mark up a screenshot right in the preview. Draw, highlight, add arrows, boxes, text and numbered steps, or pixelate a secret, then save or copy.',
+    rows:k => [
+      {text: k ? 'Annotated: Staging login' : 'Staging login', sub:'1440 × 900', tags:['purple'], when:'now', app: k ? 'Annotated' : 'Screenshot', sel:1},
+      {text:'Q3 roadmap slide', sub:'1920 × 1080', when:'1 h', app:'Keynote'},
+      {text:'Error: connection refused on port 5432', code:1, tags:['red'], when:'2 h', app:'Terminal'},
+      {text:'Chrome image, 1280 × 720', when:'yesterday', app:'Chrome'}],
+    preview:k => `<div class="an-tb"><i>↖</i><i>✎</i><i>▬</i><i class="${k?'on':''}">↗</i><i>╱</i><i>▭</i><i>◯</i><i>Aa</i><i>❶</i><i>▦</i><i>⌗</i>
+      <span class="dv"></span><span class="sw on" style="background:#e5484d"></span><span class="sw" style="background:#ff9f1a"></span><span class="sw" style="background:#ffd84d"></span><span class="sw" style="background:#3b82f6"></span><span class="pro">PRO</span></div>
+      <div class="canvas${k?' go':''}"><svg class="ann" viewBox="0 0 160 100" font-family="Inter,sans-serif">
+          <defs><pattern id="px" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="4" fill="#c4cad8"/><rect width="2" height="2" fill="#9aa3b8"/><rect x="2" y="2" width="2" height="2" fill="#9aa3b8"/></pattern>
+          <filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#141e3c" flood-opacity=".14"/></filter></defs>
+          <rect x="16" y="9" width="128" height="82" rx="4" fill="#fff" filter="url(#sh)"/>
+          <circle cx="22" cy="15" r="1.3" fill="#ff5f57"/><circle cx="26" cy="15" r="1.3" fill="#febc2e"/><circle cx="30" cy="15" r="1.3" fill="#28c840"/>
+          <text x="21" y="26" font-size="5" font-weight="700" fill="#1d1838">Staging sign in</text>
+          <rect x="21" y="31" width="118" height="9" rx="1.5" fill="#fff" stroke="#e3e1ee" stroke-width=".5"/>
+          <text x="24" y="37" font-size="4" fill="#3b3755" font-family="ui-monospace,Menlo,monospace">admin@example.com</text>
+          <rect x="21" y="44" width="118" height="9" rx="1.5" fill="#fff" stroke="#e3e1ee" stroke-width=".5"/>
+          <text x="24" y="50" font-size="4" fill="#3b3755" font-family="ui-monospace,Menlo,monospace">API key</text>
+          <text x="136" y="50" font-size="4" fill="#3b3755" text-anchor="end" font-family="ui-monospace,Menlo,monospace">sk_test_51Hx9QeLk2</text>
+          <rect x="21" y="58" width="22" height="9" rx="1.5" fill="#3b82f6"/><text x="32" y="63.8" font-size="3.8" font-weight="600" fill="#fff" text-anchor="middle">Sign in</text>
+          <rect class="fx a1" x="94" y="45" width="44" height="7" rx="1" fill="url(#px)"/>
+          <path class="d a4" d="M24 35.5 L62 35.5" fill="none" stroke="#ffd84d" stroke-opacity=".55" stroke-width="5" stroke-linecap="round"/>
+          <rect class="d a2" x="19" y="56" width="26" height="13" rx="2" fill="none" stroke="#e5484d" stroke-width="1.2"/>
+          <path class="d a3" d="M70 82 L47 67" fill="none" stroke="#e5484d" stroke-width="1.4" stroke-linecap="round"/>
+          <path class="d a3" d="M47 67 L53 67.4 M47 67 L49.4 72.5" fill="none" stroke="#e5484d" stroke-width="1.4" stroke-linecap="round"/>
+          <g class="fx a5"><circle cx="18" cy="56" r="3.6" fill="#e5484d"/><text x="18" y="57.6" text-anchor="middle" font-size="4.4" font-weight="700" fill="#fff">1</text></g>
+          <g class="fx a5"><rect x="71" y="79" width="25" height="7.5" rx="1.5" fill="#fff" filter="url(#sh)"/><text x="83.5" y="84.3" text-anchor="middle" font-size="4" font-weight="700" fill="#e5484d">Click here</text></g>
+        </svg>
+      </div>`,
+    foot:k => k ? '<span class="flash">Saved. The original is kept</span><span class="sp">⇧⌘A annotate &nbsp; ⌘S save &nbsp; ⇧⌘S save as new</span>'
+      : '<span class="main">1440 × 900 px</span><span>⇧⌘A annotate</span>' },
   { tab:'Text editing', query:'', words:[], wide:1, steps:2, pro:1,
     cap:'Pro: press ⌘E to edit any clip with bold, italic, underline, colour, font and size. It pastes with its formatting.',
     rows:[
