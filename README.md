@@ -24,7 +24,10 @@ Press **⌥⌘C**, type a word, press **Return** to paste. Clipsight saves text,
 - **Clean up text.** Remove formatting, hyperlinks or every URL before you paste.
 - **Hidden tab** (Pro) behind a 4-digit PIN for tokens and keys.
 - **Most used tab** (Pro) for the clips you pick.
-- **Rich text editing** (Pro): bold, colour and fonts.
+- **Text formatting** (Pro): bold, colour and fonts.
+- **Annotate images** (Pro): pen, highlighter, arrows, shapes, text, steps, pixelate and crop.
+- **Search text in images** (Pro), read on your Mac.
+- **Rename** any item. Images show their size.
 - **Import** your zsh or bash history, or a document split into lines.
 
 ![Search inside copied files](assets/files.png)
@@ -33,20 +36,23 @@ Press **⌥⌘C**, type a word, press **Return** to paste. Clipsight saves text,
 
 | | Free | Pro |
 |---|---|---|
-| Clipboard history | Last 30 days | Unlimited, or your choice |
-| Search, filters, tags, pins, Most copied, preview, combine, save to file | ✓ | ✓ |
-| Plain text editing, remove formatting and links | ✓ | ✓ |
-| Update checks and in-app install | ✓ | ✓ |
-| Search inside copied files | | ✓ |
-| iCloud sync between your Macs | | ✓ |
-| Mac name on each synced item | | ✓ |
-| Backup and restore, automatic daily, weekly or monthly | | ✓ |
-| Hide clips behind a PIN | | ✓ |
+| History | 30 days | Unlimited |
+| Search, filters, tags, pins, Most copied | ✓ | ✓ |
+| Plain text editing, rename, combine, save to file | ✓ | ✓ |
+| Updates | ✓ | ✓ |
+| Annotate images | | ✓ |
+| Search text in images | | ✓ |
+| Search inside files | | ✓ |
+| Text formatting | | ✓ |
+| iCloud sync | | ✓ |
+| Sync copied files | | ✓ |
+| Keep items off iCloud | | ✓ |
+| Backup and restore | | ✓ |
+| Automatic backups | | ✓ |
+| Hidden clips | | ✓ |
 | Most used tab | | ✓ |
-| Rich text editing | | ✓ |
-| Keep chosen items off iCloud | | ✓ |
-| 5 themes, each with its own style: Midnight, Graphite, Paper, Blossom, Forest | | ✓ |
-| Custom keyboard shortcuts | | ✓ |
+| Pro themes | | ✓ |
+| Custom shortcuts | | ✓ |
 | New features | Bug fixes | ✓ |
 
 Free has no time limit. Older items are not deleted on Free: they stay saved for a year and come back when you enter a Pro key.

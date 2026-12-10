@@ -267,24 +267,20 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
         <div class="price">$0</div>
         <p class="sub">For everyday copying and pasting.</p>
         <ul>
-          <li>Last 30 days of text, images, files and folders</li>
-          <li>Fast search with Match Case, Whole Word and Regex</li>
-          <li>Filter by type: text, images, files, links and emails</li>
-          <li>Colour tags on one item, a selection, or a whole app</li>
-          <li>Pin clips to the top</li>
-          <li>Edit existing clips (plain text)</li>
-          <li>Remove formatting, hyperlinks or all URLs</li>
-          <li>Most copied clips, with a count on each</li>
-          <li>Select several to paste, combine, pin or delete</li>
-          <li>Save clips to a file</li>
-          <li>Opens in a large preview with find inside the item</li>
+          <li>Last 30 days of history</li>
+          <li>Search with case, word and regex</li>
+          <li>Filter by type</li>
+          <li>Colour tags</li>
+          <li>Pins</li>
+          <li>Most copied</li>
+          <li>Plain text editing</li>
+          <li>Remove formatting and links</li>
+          <li>Rename items</li>
+          <li>Select, combine and save to file</li>
+          <li>Large preview</li>
           <li>Import shell history and documents</li>
-          <li>Auto-paste and daily update checks</li>
-          <li class="no">Search inside copied files</li>
-          <li class="no">iCloud sync</li>
-          <li class="no">Backup and restore</li>
-          <li class="no">Hidden clips and Most used tab</li>
-          <li class="no">Rich text editing, Pro themes, custom shortcuts</li>
+          <li>Auto-paste and updates</li>
+          <li class="no">Pro features</li>
         </ul>
         <a class="btn line" href="https://github.com/doubando/clipsight/releases/latest">Download for free</a>
       </div>
@@ -293,18 +289,22 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
         <div class="price">$19 <small>once, not yearly</small></div>
         <p class="sub">Everything in Free, plus:</p>
         <ul>
-          <li>Unlimited history, or choose how long to keep it</li>
-          <li>Search inside copied Word, Excel, PDF and text files</li>
-          <li>iCloud sync between your Macs, showing which Mac copied each item</li>
-          <li>Backup and restore, automatic daily, weekly or monthly</li>
-          <li>Hide sensitive clips behind a PIN</li>
-          <li>Most used tab for the clips you pick</li>
-          <li>Rich text editing: bold, colour, fonts</li>
-          <li>Keep chosen items off iCloud</li>
-          <li>All new features as they ship</li>
-          <li>One key for up to 3 of your Macs</li>
-          <li>5 Pro themes with their own style: Midnight, Graphite, Paper, Blossom and Forest</li>
-          <li>Custom keyboard shortcuts, including the key that opens Clipsight</li>
+          <li>Unlimited history</li>
+          <li>Annotate images</li>
+          <li>Search text in images</li>
+          <li>Search inside files</li>
+          <li>Text formatting</li>
+          <li>iCloud sync</li>
+          <li>Sync copied files</li>
+          <li>Keep items off iCloud</li>
+          <li>Backup and restore</li>
+          <li>Automatic backups</li>
+          <li>Hidden clips</li>
+          <li>Most used tab</li>
+          <li>Pro themes</li>
+          <li>Custom shortcuts</li>
+          <li>New features</li>
+          <li>3 Macs per key</li>
         </ul>
         <a class="btn amber" href="https://doubando.gumroad.com/l/clipsight">Buy Clipsight Pro</a>
       </div>
@@ -359,15 +359,17 @@ const ic = {
 const feats = [
   ['search','Search that keeps up','Type a few words and every item with any of them shows up, best matches first. Match case, whole word and regex when you need them.'],
   ['file','Files and their contents','Files you copy in Finder are kept with their location. Pro also searches inside Word, Excel, PowerPoint, PDF and text files.'],
-  ['eye','Large preview','Press space for a big preview of any item, with find in item and text size controls.'],
+  ['eye','Large preview','Opens with a big preview, image sizes and find in item. Space switches to the compact view.'],
+  ['wand','Annotate images','Pro: draw, highlight, add arrows, text and steps, pixelate secrets or crop, right in the preview.'],
+  ['search','Text in images','Pro: words inside screenshots and photos become searchable. Read on your Mac, never uploaded.'],
   ['pin','Pins','Keep the snippets you paste every day at the top with <kbd>⌘P</kbd>.'],
   ['tag','Colour tags','Tag items by hand or tag everything from one app automatically, then filter with <kbd>⌥1</kbd> to <kbd>⌥7</kbd>.'],
   ['stack','Select several, combine','Tick a few items and paste them together, or combine them into one new item.'],
-  ['wand','Clean up text','Remove formatting, hyperlinks or every URL before you paste. Edit any item in place, with bold, colour and fonts on Pro.'],
+  ['wand','Clean up text','Remove formatting, hyperlinks or every URL before you paste. Edit or rename any item. Pro adds text formatting.'],
   ['filter','Filter by type','Show only text, images, files, links or emails with <kbd>⌥T</kbd>.'],
   ['chart','Most copied','Every clip shows how many times you copied it. The Most copied tab puts your favourites first.'],
   ['save','Save to file','Save any clip with <kbd>⌘S</kbd>: text as .txt, images as .png, files as a copy.'],
-  ['lock','Hidden tab','Pro keeps sensitive items behind a 4-digit PIN, out of the normal list. Pro also adds a Most used tab for the clips you pick.'],
+  ['lock','Hidden tab','Pro: hide sensitive items behind a PIN, and keep a Most used tab for the clips you pick.'],
   ['term','Shell history import','Bring in your zsh or bash history, or a document split into lines, and search it like anything you copied.']
 ];
 document.getElementById('grid').innerHTML = feats.map(([i,t,d]) =>
