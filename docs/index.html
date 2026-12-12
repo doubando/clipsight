@@ -200,7 +200,7 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
 #csd .ed .selx{background:#bcd3ff;border-radius:2px}
 #csd .ed .new{background:#d9f5e5;border-radius:2px}
 #csd .chipk{display:inline-flex;gap:6px;align-items:center;font-size:12px;font-weight:600;color:#3d4766;background:#eef1f9;border-radius:7px;padding:4px 8px;align-self:flex-start;transition:opacity .2s}
-#csd kbd{font:600 11px ui-monospace,Menlo,monospace;background:#fff;border:1px solid #d6dbea;border-bottom-width:2px;border-radius:5px;padding:0 5px}
+#csd kbd{font:600 11px ui-monospace,Menlo,monospace;color:var(--ink);background:#fff;border:1px solid #d6dbea;border-bottom-width:2px;border-radius:5px;padding:0 5px}
 #csd .toast{position:absolute;left:50%;bottom:14px;transform:translate(-50%,10px);background:#17203a;color:#fff;font-size:12.5px;font-weight:600;padding:7px 12px;border-radius:9px;opacity:0;transition:opacity .25s,transform .25s;white-space:nowrap}
 #csd .toast.on{opacity:1;transform:translate(-50%,0)}
 #csd .tools{display:flex;gap:4px;align-items:center;background:#f5f6fb;border-radius:9px;padding:5px}
@@ -390,7 +390,7 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
   function now(){return (performance.now()-t0)/1000;}
   function jump(i){
     if(reduce){render(i*D+D-.05);return;}
-    t0=performance.now()-i*D*1000; if(frozen===null) render(now());
+    var at=i*D+0.02; t0=performance.now()-at*1000; pauseAt=at; paused=false; if(frozen===null) render(at);
   }
   var paused=false,pauseAt=0;
   root.addEventListener('mouseenter',function(){if(!reduce){paused=true;pauseAt=now();}});
