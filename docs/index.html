@@ -59,104 +59,6 @@ nav .btn{min-height:38px;padding:0 14px;font-size:14px}
 
 /* demo */
 .stage{position:relative;margin-bottom:-110px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:0 auto 16px;max-width:900px}
-.tabs button{font:600 14px Inter,sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:transparent;color:#e2eaff;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
-.tabs button.on{background:#fff;color:var(--deep);border-color:#fff}
-.tabs button:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
-.tabs .bar{width:26px;height:3px;border-radius:2px;background:rgba(127,127,160,.35);overflow:hidden}
-.tabs .bar i{display:block;height:100%;width:0;background:var(--amber)}
-.tabs button.on .bar i{animation:fill var(--dur,7s) linear forwards}
-.paused .tabs button.on .bar i{animation-play-state:paused}
-@keyframes fill{to{width:100%}}
-.caption{text-align:center;color:#dbe6ff;font-size:15px;min-height:24px;margin:0 auto 14px;max-width:700px}
-.panel{max-width:940px;margin:0 auto;background:#fbfaff;color:#1d1838;border-radius:16px;box-shadow:0 40px 80px rgba(10,5,40,.45),0 0 0 1px rgba(255,255,255,.25);overflow:hidden;font-size:14px}
-.p-head{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid #e6e3f2;flex-wrap:wrap}
-.p-search{flex:1 1 200px;font-size:17px;display:flex;align-items:center;gap:10px;min-height:28px}
-.ph{color:#a6a1c0}
-.caret{display:inline-block;width:2px;height:19px;background:var(--deep2);animation:blink 1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
-.opt{display:flex;gap:2px}.opt b{font:600 11px ui-monospace,Menlo,monospace;color:#8c87a8;padding:3px 6px;border-radius:5px}
-.chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:3px 9px;border-radius:999px;background:#efedf8;color:#4b4668;white-space:nowrap}
-.chip .d{width:8px;height:8px;border-radius:50%}
-.seg{display:flex;background:#ece9f6;border-radius:8px;padding:2px;font-size:12px}
-.seg b{padding:3px 9px;border-radius:6px;font-weight:600;color:#4b4668}.seg b.on{background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.12);color:#1d1838}
-.p-body{display:grid;grid-template-columns:minmax(0,1fr);min-height:330px}
-.p-body.wide{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-.rows{padding:6px;display:grid;align-content:start;gap:2px}
-.row{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:10px;align-items:start;padding:8px 10px;border-radius:8px}
-.p-body.anim .row{animation:rin .35s ease both}
-@keyframes rin{from{opacity:0;transform:translateY(-6px)}}
-.row.sel{background:var(--deep2);color:#fff}
-.row.mk{background:color-mix(in srgb,var(--deep2) 16%,transparent)}
-.row .n{font:11px ui-monospace,Menlo,monospace;color:#a6a1c0;padding-top:2px;width:10px}.row.sel .n{color:#cfc9ff}
-.dots{display:flex;gap:3px;padding-top:5px;min-width:9px}.dots i{width:8px;height:8px;border-radius:50%}
-.ck{width:16px;height:16px;border-radius:50%;border:1.6px solid #b9b4d2;margin-top:1px;display:grid;place-items:center;font:700 10px Inter,sans-serif;color:#fff}
-.ck.on{background:var(--deep2);border-color:var(--deep2)}
-.row .t{overflow:hidden}
-.row .t .l{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.row .t .s{font-size:12px;color:#8c87a8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.row.sel .t .s{color:#d9d4ff}
-.row code{font:13px ui-monospace,Menlo,monospace}
-.row .m{font-size:11px;color:#8c87a8;text-align:right;white-space:nowrap;display:grid;justify-items:end;gap:2px}.row.sel .m{color:#d9d4ff}
-.badge{display:inline-flex;align-items:center;gap:3px;font:600 10px Inter,sans-serif;background:#ffd84d;color:#1d1838;border-radius:999px;padding:1px 6px}
-.inside{display:inline-block;font:600 10px Inter,sans-serif;background:#e3f6ec;color:#17784a;border-radius:4px;padding:1px 5px;margin-left:6px;vertical-align:1px}
-.row.sel .inside{background:rgba(255,255,255,.2);color:#fff}
-.from{display:inline-block;font:600 10px Inter,sans-serif;background:#e6efff;color:#1f5fd6;border-radius:4px;padding:1px 5px}
-mark{background:#ffe066;color:#1d1838;border-radius:3px;padding:0 1px}
-.prev{border-left:1px solid #e6e3f2;padding:14px 16px;display:grid;align-content:start;gap:8px;background:#fff}
-.prev h4{margin:0;font:700 15px Manrope,sans-serif}
-.prev .loc{font:12px ui-monospace,Menlo,monospace;color:#8c87a8;overflow-wrap:anywhere}
-.prev pre{margin:0;font:12.5px/1.6 ui-monospace,Menlo,monospace;white-space:pre-wrap;background:#f6f5fb;border-radius:8px;padding:10px 12px}
-.prev .find{display:flex;gap:8px;align-items:center;font-size:12px;color:#4b4668;border:1px solid #e6e3f2;border-radius:8px;padding:6px 10px}
-.p-foot{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 14px;border-top:1px solid #e6e3f2;font-size:12px;color:#8c87a8;min-height:42px}
-.p-foot .main{color:#1d1838;font-weight:600}
-.p-foot .sp{margin-left:auto}
-.mini{font:600 12px Inter,sans-serif;border:1px solid #dcd8ec;background:#fff;border-radius:6px;padding:3px 9px;color:#1d1838}
-.mini.go{background:var(--deep2);color:#fff;border-color:var(--deep2)}
-.legend{display:flex;gap:6px;flex-wrap:wrap;padding:0 14px 8px}
-.flash{color:var(--deep2);font-weight:600}
-.sync{display:inline-flex;align-items:center;gap:6px;color:#1f5fd6;font-weight:600}
-.sync svg{width:15px;height:15px}
-.seg b svg{width:12px;height:12px;vertical-align:-1px}
-.seg b.lk{padding:3px 7px;color:#8c87a8}
-.prev .big{font:500 22px/1.45 Inter,sans-serif;color:#1d1838;white-space:pre-wrap;margin:0}
-.prev .hint{font-size:12px;color:#8c87a8}
-.tb{display:flex;flex-wrap:wrap;gap:4px;align-items:center;border:1px solid #e6e3f2;border-radius:8px;padding:5px 6px;font-size:12px}
-.tb b{min-width:24px;height:24px;display:inline-grid;place-items:center;border-radius:5px;color:#4b4668;padding:0 5px;font-weight:600}
-.tb b.on{background:#dbe7ff;color:#1f4fb8}
-.tb .sw{width:14px;height:14px;border-radius:50%;display:inline-block;margin:0 2px;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
-.tb .sw.on{box-shadow:0 0 0 2px #fff,0 0 0 3.5px #1f4fb8}
-.tb .sel{border:1px solid #e6e3f2;border-radius:5px;padding:2px 8px;color:#4b4668}
-.tb .pro{margin-left:auto;font:700 10px Inter,sans-serif;background:#ffb43a;color:#1d1838;border-radius:999px;padding:2px 7px}
-.ed{border:1px solid #e6e3f2;border-radius:8px;padding:12px 14px;font-size:15px;line-height:1.6;background:#fff;min-height:120px}
-.ed .save{display:flex;justify-content:flex-end;gap:6px;margin-top:10px}
-.ed .save span{font-size:12px;padding:3px 10px;border-radius:6px;background:#efedf8;color:#4b4668}
-.ed .save span.go{background:var(--deep2);color:#fff}
-.star{color:#ffb43a;margin-right:6px}.row.sel .star{color:#ffd84d}
-
-.an-tb{display:flex;flex-wrap:wrap;gap:3px;align-items:center;border:1px solid #e6e3f2;border-radius:8px;padding:4px 6px;font-size:12px;color:#4b4668}
-.an-tb i{font-style:normal;min-width:22px;height:22px;display:inline-grid;place-items:center;border-radius:5px}
-.an-tb i.on{background:#dbe7ff;color:#1f4fb8}
-.an-tb .sw{width:13px;height:13px;border-radius:50%;margin:0 1px;display:inline-block}
-.an-tb .sw.on{box-shadow:0 0 0 2px #fff,0 0 0 3.5px #1f4fb8}
-.an-tb .dv{width:1px;height:16px;background:#e6e3f2;margin:0 4px}
-.an-tb .pro{margin-left:auto;font:700 10px Inter,sans-serif;background:#ffb43a;color:#1d1838;border-radius:999px;padding:2px 7px}
-.canvas{position:relative;border-radius:8px;overflow:hidden;border:1px solid #e6e3f2;background:#eef1f7;aspect-ratio:16/10}
-.shot{position:absolute;inset:8% 8%;background:#fff;border-radius:8px;box-shadow:0 6px 18px rgba(20,20,60,.12);padding:10px 12px;font-size:11px;color:#3b3755;display:grid;gap:6px;align-content:start}
-.shot .bar{display:flex;gap:4px}.shot .bar b{width:7px;height:7px;border-radius:50%;background:#ff5f57}.shot .bar b:nth-child(2){background:#febc2e}.shot .bar b:nth-child(3){background:#28c840}
-.shot h5{margin:2px 0 0;font:700 12px Manrope,sans-serif;color:#1d1838}
-.shot .fld{border:1px solid #e3e1ee;border-radius:5px;padding:4px 6px;font:10.5px ui-monospace,Menlo,monospace;display:flex;justify-content:space-between;gap:6px}
-.shot .btnx{justify-self:start;background:#3b82f6;color:#fff;border-radius:5px;padding:4px 10px;font-weight:600}
-.pix{position:absolute;border-radius:3px;opacity:0;background:repeating-conic-gradient(#9aa3b8 0 25%,#c4cad8 0 50%) 0 0/7px 7px}
-.ann{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.ann .d{stroke-dasharray:400;stroke-dashoffset:400}
-.canvas .fx{opacity:0}
-.canvas.go .ann .d{animation:drawl .7s ease forwards}
-.canvas.go .fx,.canvas.go .pix{animation:fadein .35s ease forwards}
-.canvas.go .a1{animation-delay:.1s!important}.canvas.go .a2{animation-delay:.8s!important}.canvas.go .a3{animation-delay:1.5s!important}.canvas.go .a4{animation-delay:2.1s!important}.canvas.go .a5{animation-delay:2.6s!important}
-@keyframes drawl{to{stroke-dashoffset:0}}
-@keyframes fadein{to{opacity:1}}
-@media (prefers-reduced-motion: reduce){.ann .d{stroke-dashoffset:0}.canvas .fx,.pix{opacity:1}}
-.mac{display:inline-flex;align-items:center;gap:4px}.mac svg{width:12px;height:12px}
 .hero-pad{height:150px}
 /* features */
 .features{padding-top:180px}
@@ -209,9 +111,9 @@ footer .brand{color:#fff;margin-right:auto}
 footer a{text-decoration:none}footer a:hover{text-decoration:underline}
 
 @media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.privacy .wrap,.two{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:760px){.p-body.wide{grid-template-columns:minmax(0,1fr)}.prev{border-left:0;border-top:1px solid #e6e3f2}.seg,.opt{display:none}}
+
 @media(max-width:600px){.grid,.cards{grid-template-columns:minmax(0,1fr)}.hero-top{grid-template-columns:minmax(0,1fr)}.hero-top img{width:96px;height:96px}
-  .links{display:none}.row .n{display:none}.tabs button{font-size:13px;padding:0 11px}}
+  .links{display:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -242,20 +144,263 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
         <div class="facts"><span>macOS 13 or later</span><span>Apple silicon and Intel</span><span>Stays on your Mac</span><span>Pro is one payment, no subscription</span></div>
       </div>
     </div>
-    <div class="stage" id="demo" aria-label="Clipsight panel demo with example content">
-      <div class="tabs" role="tablist" id="tabs"></div>
-      <p class="caption" id="cap" aria-live="polite"></p>
-      <div class="panel">
-        <div class="p-head">
-          <div class="p-search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9a95b5" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span id="q"></span><span class="caret"></span></div>
-          <div class="opt" aria-hidden="true"><b>Aa</b><b>ab</b><b>.*</b></div>
-          <span id="hx"></span>
-          <div class="seg" aria-hidden="true" id="seg"></div>
-        </div>
-        <div class="legend" id="legend"></div>
-        <div class="p-body" id="body"></div>
-        <div class="p-foot" id="foot"></div>
-      </div>
+    <div class="stage">
+<!-- Clipsight hero demo: shared by the GitHub site (docs/index.html) and the Gumroad landing page.
+     Self-contained: paste this whole block where the demo goes. Everything is scoped under #csd.
+     window.csdSeek(seconds) freezes the demo at a time (used to record the GIF). -->
+<style>
+#csd{--b:#2f6bf0;--hl:#ffd84d;--ink:#17203a;--mute:#7b84a0;--line:#e6e9f2;max-width:900px;margin:0 auto;text-align:left;font:14px/1.45 -apple-system,BlinkMacSystemFont,Inter,"Segoe UI",Roboto,sans-serif}
+#csd *{box-sizing:border-box}
+#csd .pills{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:0 0 10px}
+#csd .pill{border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;font:600 12.5px/1 inherit;font-family:inherit;padding:7px 12px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+#csd .pill .bar{width:22px;height:3px;border-radius:2px;background:rgba(255,255,255,.25);overflow:hidden}
+#csd .pill .bar i{display:block;height:100%;width:0;background:var(--hl)}
+#csd .pill.on{background:#fff;color:var(--ink);border-color:#fff}
+#csd .pill.on .bar{background:#e3e7f2}
+#csd .pill:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+#csd .cap{color:rgba(255,255,255,.9);text-align:center;min-height:22px;margin:0 0 14px;font-size:15px}
+#csd .pan{background:#fbfbfe;color:var(--ink);border-radius:16px;box-shadow:0 40px 80px -24px rgba(5,10,40,.6),0 0 0 1px rgba(255,255,255,.25);overflow:hidden;position:relative}
+#csd .hd{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line)}
+#csd .q{flex:1;display:flex;align-items:center;gap:9px;font:500 16px ui-monospace,SFMono-Regular,Menlo,monospace;min-height:26px;white-space:nowrap;overflow:hidden}
+#csd .q .ph{color:#a9b0c6;font-family:-apple-system,BlinkMacSystemFont,Inter,sans-serif}
+#csd .caret{display:inline-block;width:2px;height:18px;background:var(--b);animation:csdb 1s steps(1) infinite;margin-left:-6px}
+@keyframes csdb{50%{opacity:0}}
+#csd .opt{display:flex;gap:2px}
+#csd .opt b{font:600 11px ui-monospace,Menlo,monospace;color:#8a92ab;padding:4px 6px;border-radius:6px;transition:background .2s,color .2s}
+#csd .opt b.on{background:var(--b);color:#fff}
+#csd .seg{display:flex;background:#eceef6;border-radius:8px;padding:2px;font-size:12px}
+#csd .seg b{padding:3px 9px;border-radius:6px;font-weight:600;color:#56607a;transition:background .2s}
+#csd .seg b.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+#csd .bd{display:grid;grid-template-columns:minmax(0,1fr);height:312px}
+#csd .bd.w{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
+#csd .rows{padding:6px;display:flex;flex-direction:column;gap:2px;overflow:hidden}
+#csd .r{display:grid;grid-template-columns:14px 10px minmax(0,1fr) auto;gap:10px;align-items:start;padding:8px 10px;border-radius:9px;transition:opacity .25s}
+#csd .r .n{font:11px ui-monospace,Menlo,monospace;color:#a9b0c6;padding-top:2px}
+#csd .r .d{width:8px;height:8px;border-radius:50%;margin-top:5px}
+#csd .r .t{overflow:hidden}
+#csd .r .l{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#csd .r .l.mono{font:13px ui-monospace,SFMono-Regular,Menlo,monospace}
+#csd .r .s{font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#csd .r .m{font-size:11px;color:var(--mute);text-align:right;white-space:nowrap;display:grid;justify-items:end;gap:2px}
+#csd .r.sel{background:var(--b);color:#fff}
+#csd .r.sel .n,#csd .r.sel .s,#csd .r.sel .m{color:#dbe5ff}
+#csd .r.dim{opacity:.22}
+#csd .bdg{display:inline-flex;align-items:center;gap:3px;font:700 10px Inter,sans-serif;background:var(--hl);color:#2a2000;border-radius:999px;padding:1px 6px}
+#csd .ins{display:inline-block;font:700 10px Inter,sans-serif;background:#e3f6ec;color:#17784a;border-radius:4px;padding:1px 5px;margin-left:6px;vertical-align:1px}
+#csd .r.sel .ins{background:rgba(255,255,255,.22);color:#fff}
+#csd mark{background:var(--hl);color:#2a2000;border-radius:3px;padding:0 1px}
+#csd .pv{border-left:1px solid var(--line);background:#fff;padding:14px 16px;display:flex;flex-direction:column;gap:9px;overflow:hidden;position:relative}
+#csd .pv h4{margin:0;font-size:15px;font-weight:700}
+#csd .pv .lab{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}
+#csd .pv .loc{font:12px ui-monospace,Menlo,monospace;color:var(--mute)}
+#csd .ln{display:grid;grid-template-columns:26px 1fr;gap:6px;font:12.5px/1.55 ui-monospace,Menlo,monospace;background:#f5f6fb;border-radius:8px;padding:7px 10px}
+#csd .ln span:first-child{color:#a9b0c6}
+#csd .ed{font:13.5px/1.6 ui-monospace,Menlo,monospace;background:#f5f6fb;border:2px solid transparent;border-radius:10px;padding:10px 12px;white-space:pre-wrap;transition:border-color .2s}
+#csd .ed.on{border-color:var(--b);background:#fff}
+#csd .ed .selx{background:#bcd3ff;border-radius:2px}
+#csd .ed .new{background:#d9f5e5;border-radius:2px}
+#csd .chipk{display:inline-flex;gap:6px;align-items:center;font-size:12px;font-weight:600;color:#3d4766;background:#eef1f9;border-radius:7px;padding:4px 8px;align-self:flex-start;transition:opacity .2s}
+#csd kbd{font:600 11px ui-monospace,Menlo,monospace;background:#fff;border:1px solid #d6dbea;border-bottom-width:2px;border-radius:5px;padding:0 5px}
+#csd .toast{position:absolute;left:50%;bottom:14px;transform:translate(-50%,10px);background:#17203a;color:#fff;font-size:12.5px;font-weight:600;padding:7px 12px;border-radius:9px;opacity:0;transition:opacity .25s,transform .25s;white-space:nowrap}
+#csd .toast.on{opacity:1;transform:translate(-50%,0)}
+#csd .tools{display:flex;gap:4px;align-items:center;background:#f5f6fb;border-radius:9px;padding:5px}
+#csd .tools b{width:26px;height:24px;display:grid;place-items:center;border-radius:6px;color:#56607a;font-size:13px;transition:background .2s,color .2s}
+#csd .tools b.on{background:var(--b);color:#fff}
+#csd .tools .pro{margin-left:auto;font:800 10px Inter,sans-serif;background:var(--hl);color:#2a2000;border-radius:5px;padding:2px 6px}
+#csd .shot{position:relative;flex:1;background:#eef1f8;border-radius:10px;display:grid;place-items:center;overflow:hidden}
+#csd .win{width:78%;background:#fff;border-radius:9px;box-shadow:0 8px 24px -10px rgba(0,0,40,.35);padding:10px 12px 14px;font-size:11.5px;position:relative}
+#csd .win .dots{display:flex;gap:4px;margin-bottom:8px}#csd .win .dots i{width:7px;height:7px;border-radius:50%}
+#csd .win .fld{border:1px solid #dfe3ee;border-radius:5px;padding:4px 7px;margin-top:6px;font:11px ui-monospace,Menlo,monospace;display:flex;justify-content:space-between;position:relative;overflow:hidden}
+#csd .pix{position:absolute;right:4px;top:3px;bottom:3px;width:52%;border-radius:3px;background:repeating-conic-gradient(#9aa3bb 0 25%,#c9cfdd 0 50%) 0 0/8px 8px;opacity:0;transition:opacity .3s}
+#csd .pix.on{opacity:1}
+#csd .win .go{display:inline-block;margin-top:9px;background:var(--b);color:#fff;font-weight:600;border-radius:5px;padding:4px 12px}
+#csd .gow{position:relative;display:inline-block}
+#csd .box{position:absolute;inset:4px -5px -5px -5px;border:2.5px solid #e5484d;border-radius:6px}
+#csd .arw{position:absolute;left:calc(100% + 2px);top:6px;overflow:visible}
+#csd .lbl{position:absolute;left:calc(100% + 92px);top:40px;white-space:nowrap;font-size:10.5px;font-weight:600;color:#e5484d;background:#fff;border-radius:4px;padding:1px 5px;box-shadow:0 1px 4px rgba(0,0,0,.15)}
+#csd .menu{position:absolute;right:18px;top:58px;width:236px;background:#fff;border-radius:10px;box-shadow:0 14px 34px -10px rgba(0,0,40,.4),0 0 0 1px var(--line);padding:5px;opacity:0;transform:scale(.96);transform-origin:top right;transition:opacity .2s,transform .2s;z-index:2}
+#csd .menu.on{opacity:1;transform:none}
+#csd .menu div{display:flex;justify-content:space-between;padding:6px 9px;border-radius:7px;font-size:12.5px}
+#csd .menu div.hv{background:var(--b);color:#fff}
+#csd .menu div span{color:var(--mute);font-size:11px}#csd .menu div.hv span{color:#dbe5ff}
+#csd .var{display:inline-block;background:#e6edff;color:#1f55d6;border-radius:4px;padding:0 4px;font-weight:600}
+#csd .ft{display:flex;justify-content:space-between;gap:10px;padding:9px 14px;border-top:1px solid var(--line);font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden}
+#csd .ft b{color:var(--ink)}
+#csd .ft .ok{color:#1f8f55;font-weight:600}
+#csd .pv:empty{display:none}
+@media (max-width:640px){
+  #csd .bd,#csd .bd.w{grid-template-columns:minmax(0,1fr);height:auto;min-height:300px}
+  #csd .pv{border-left:0;border-top:1px solid var(--line);min-height:190px}
+  #csd .seg,#csd .r .m{display:none}
+  #csd .menu{right:10px}
+}
+</style>
+
+<div id="csd" role="img" aria-label="Clipsight demo: multi-word search, exact match, search inside files, editing copied text, annotating a screenshot, and converting an item to a Quick Note">
+  <div class="pills" id="csd-pills"></div>
+  <p class="cap" id="csd-cap"></p>
+  <div class="pan" aria-hidden="true">
+    <div class="hd">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9aa3bb" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <div class="q" id="csd-q"></div>
+      <div class="opt"><b id="csd-oc">Aa</b><b id="csd-ow">ab</b><b>.*</b></div>
+      <div class="seg"><b id="csd-s0" class="on">Recent</b><b>Most copied</b><b id="csd-s2">Notes</b></div>
+    </div>
+    <div class="bd" id="csd-bd">
+      <div class="rows" id="csd-rows"></div>
+      <div class="pv" id="csd-pv"></div>
+    </div>
+    <div class="ft"><span id="csd-fl"></span><span id="csd-fr"></span></div>
+    <div class="menu" id="csd-menu"><div>Paste <span>↩</span></div><div>Edit Text (Rich)… <span>⌘E</span></div><div>Pin to Top <span>⌘P</span></div><div id="csd-mn">Convert to Quick Note… <span>⌘U</span></div><div>Hide (PIN protected)</div></div>
+    <div class="toast" id="csd-toast"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var root=document.getElementById('csd'); if(!root) return;
+  var $=function(id){return document.getElementById('csd-'+id);};
+  var D=3.3; // seconds per scene
+  var S=[
+    {n:'Multi-word',c:'Type several words. Items with all of them come first, with a count of each hit.'},
+    {n:'Exact match',c:'Whole word and match case, like a code editor. "rapid" and "capital" drop out.'},
+    {n:'Inside files',c:'Finds words inside copied Word, Excel, PowerPoint and PDF files.'},
+    {n:'Edit text',c:'Fix a typo in something you copied, then paste the corrected text.'},
+    {n:'Annotate',c:'Arrows, boxes and pixelate on screenshots, right in the preview.'},
+    {n:'Convert to note',c:'Turn a clip into a reusable Quick Note. {week} and {signature} fill in when you paste.'}
+  ];
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var pills=$('pills'), cap=$('cap');
+  S.forEach(function(s,i){var b=document.createElement('button');b.type='button';b.className='pill';b.innerHTML='<span class="bar"><i></i></span>'+s.n;b.addEventListener('click',function(){jump(i);});pills.appendChild(b);});
+  var pb=pills.querySelectorAll('.pill');
+
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function typed(s,lt,start,cps){var k=Math.floor((lt-start)*(cps||16));return k<=0?'':s.slice(0,Math.min(k,s.length));}
+  function rx(w,o){var e=w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');return new RegExp((o.word?'\\b':'')+e+(o.word?'\\b':''),o.cs?'g':'gi');}
+  function hl(text,words,o){var out=esc(text);words.forEach(function(w){out=out.replace(rx(esc(w),o),function(m){return '<mark>'+m+'</mark>';});});return out;}
+  function count(text,words,o){var c=0,k=0;words.forEach(function(w){var m=text.match(rx(w,o));if(m){c+=m.length;k++;}});return [k,c];}
+  var last={};
+  function set(id,html){if(last[id]!==html){last[id]=html;$(id).innerHTML=html;}}
+  function cls(id,c,on){$(id).classList.toggle(c,!!on);}
+  function q(text,showCaret){set('q',(text?esc(text):'<span class="ph">Search clipboard history</span>')+(showCaret?'<span class="caret"></span>':''));}
+  function row(i,o){return '<div class="r'+(o.sel?' sel':'')+(o.dim?' dim':'')+'"><span class="n">'+i+'</span><span class="d" style="background:'+(o.dot||'transparent')+'"></span><div class="t"><div class="l'+(o.mono?' mono':'')+'">'+o.l+'</div>'+(o.s?'<div class="s">'+o.s+'</div>':'')+'</div><div class="m">'+(o.b?'<span class="bdg">⌕ '+o.b+'</span>':'')+'<span>'+(o.m||'')+'</span></div></div>';}
+
+  // Search scenes share one ranker
+  function search(items,query,o,wide){
+    var words=query.split(/[\s,]+/).filter(Boolean),list=[],hits=0,n=0;
+    items.forEach(function(it){var src=it.text+(it.inside?' '+it.inside:'');var c=words.length?count(src,words,o):[0,0];list.push({it:it,k:c[0],c:c[1]});});
+    if(words.length){list.sort(function(a,b){return b.k-a.k||b.c-a.c;});}
+    var html='',idx=0,first=true;
+    list.forEach(function(e){
+      var match=!words.length||e.k>0; if(match&&words.length){n++;hits+=e.c;}
+      idx++;
+      html+=row(idx,{l:hl(e.it.text,words,o)+(e.it.inside&&e.k&&words.length?'<span class="ins">inside</span>':''),s:e.it.sub?esc(e.it.sub):'',mono:e.it.mono,dot:e.it.dot,m:e.it.m,b:words.length&&e.k?e.c:0,sel:match&&first&&words.length,dim:words.length&&!match});
+      if(match&&words.length) first=false;
+    });
+    return {html:html,hits:hits,n:n,words:words};
+  }
+  var A=[{text:'ssh deploy@10.0.4.12 && kubectl get pods -n staging',mono:1,dot:'#2f6bf0',m:'2 min · Terminal'},
+         {text:'Invoice #2041, due 15 January',dot:'',m:'1 h · Mail'},
+         {text:'kubectl rollout restart deploy/api -n prod',mono:1,dot:'#2f6bf0',m:'3 h · iTerm'},
+         {text:'ssh -L 5432:db.internal:5432 bastion',mono:1,m:'yesterday · iTerm'},
+         {text:'Remember: rotate the ssh keys on Friday',dot:'#e5484d',m:'3 days · Notes'}];
+  var B=[{text:'GET /api/v2/users returns 401',mono:1,dot:'#2f6bf0',m:'5 min · Terminal'},
+         {text:'Rapid prototyping workshop notes',m:'1 h · Notes'},
+         {text:'Ask the API team about rate limits',dot:'#f5a524',m:'2 h · Slack'},
+         {text:'capital-gains-2026.xlsx',m:'today · Finder'},
+         {text:'curl -s localhost:8080/api/health',mono:1,m:'yesterday · iTerm'}];
+  var C=[{text:'Q3-report.docx',sub:'~/Documents/Finance',inside:'Q3 revenue grew 18% to $2.4M. Revenue by region, Q3',m:'today · Finder'},
+         {text:'Board deck.pptx',sub:'~/Desktop',inside:'Slide 4: revenue targets',m:'2 days · Finder'},
+         {text:'Lunch on Thursday?',m:'1 h · Messages'},
+         {text:'budget-2027.xlsx',sub:'~/Documents/Finance',inside:'Q3 forecast',m:'last week · Finder'}];
+
+  function hdr(o){cls('oc','on',o.cs);cls('ow','on',o.word);cls('s0','on',!o.notes);cls('s2','on',o.notes);cls('bd','w',o.wide);}
+
+  var scenes=[
+    function(t){ // multi-word
+      var s=typed('ssh kubectl',t,.25,13); hdr({});
+      q(s,1); var r=search(A,s,{});
+      set('rows',r.html); set('pv','');
+      set('fl',r.words.length?'<b>'+r.hits+' matches in '+r.n+' items</b>':'<b>5 items</b>'); set('fr','⌥C case · ⌥W word · ⌥R regex');
+      toast('',0); menu(0);
+    },
+    function(t){ // exact
+      var o={word:t>1.25,cs:t>2.2}; hdr(o);
+      var s=typed('api',t,.2,10); q(s,1); var r=search(B,s,o);
+      set('rows',r.html); set('pv','');
+      set('fl',s?'<b>'+r.hits+' matches in '+r.n+' items</b>':'<b>5 items</b>');
+      set('fr',o.cs?'<span class="ok">Whole word + Match case on</span>':o.word?'<span class="ok">Whole word on (⌥W)</span>':'⌥C case · ⌥W word · ⌥R regex');
+      toast('',0); menu(0);
+    },
+    function(t){ // inside files
+      var s=typed('Q3 revenue',t,.2,14); var w=s.length>=4; hdr({wide:w});
+      q(s,1); var r=search(C,s,{}); set('rows',r.html);
+      var words=r.words;
+      set('pv',w?'<h4>Q3-report.docx</h4><div class="loc">~/Documents/Finance · 84 KB · Word</div><div class="lab">Matching lines</div><div class="ln"><span>14</span><span>'+hl('Q3 revenue grew 18% to $2.4M',words,{})+'</span></div><div class="ln"><span>31</span><span>'+hl('Revenue by region, Q3',words,{})+'</span></div><div class="ln"><span>58</span><span>'+hl('Outlook for Q4 after a strong Q3',words,{})+'</span></div>':'');
+      set('fl',s?'<b>'+r.hits+' matches in '+r.n+' items</b>':'<b>4 items</b>'); set('fr',w?'Pasting puts the file in Finder':'');
+      toast('',0); menu(0);
+    },
+    function(t){ // edit
+      hdr({wide:1}); q('',0);
+      var fixed=t>1.75, txt=fixed?'see the agenda':'see teh agenda';
+      set('rows',row(1,{l:esc('Meeting moved to Thursday at 10, '+txt),sel:1,dot:'#22a06b',m:'4 min · Mail'})+row(2,{l:'Invoice #2041, due 15 January',m:'1 h · Mail'})+row(3,{l:'kubectl rollout restart deploy/api -n prod',mono:1,m:'3 h · iTerm'})+row(4,{l:'Q3-report.docx',m:'today · Finder'}));
+      var body='Meeting moved to Thursday at 10,\nsee ';
+      var word = t<1.0?'teh':t<1.35?'<span class="selx">teh</span>':t<1.75?'<span class="new">'+esc(typed('the',t,1.35,9))+'</span><span class="caret"></span>':'<span class="new">the</span>';
+      set('pv','<span class="chipk" style="opacity:'+(t>.3?1:0)+'"><kbd>⌘E</kbd> Edit Text</span><div class="ed'+(t>.45&&t<2.35?' on':'')+'">'+body+word+' agenda.</div><div class="lab">Then</div><div class="chipk"><kbd>⌘↩</kbd> save · <kbd>↩</kbd> paste</div>');
+      set('fl','<b>Edit Text</b>'); set('fr','');
+      toast('Saved. Paste it anywhere with ↩',t>2.35); menu(0);
+    },
+    function(t){ // annotate
+      hdr({wide:1}); q('',0);
+      set('rows',row(1,{l:(t>2.6?'Annotated: ':'')+'Staging login',s:'1440 × 900',sel:1,dot:'#8b5cf6',m:'now · Screenshot'})+row(2,{l:'Q3 roadmap slide',s:'1920 × 1080',m:'1 h · Keynote'})+row(3,{l:'Error: connection refused on port 5432',mono:1,dot:'#e5484d',m:'2 h · Terminal'})+row(4,{l:'Chrome image',s:'1280 × 720',m:'yesterday · Chrome'}));
+      var tool=t<1.3?1:t<2.0?2:3;
+      var a=Math.max(0,Math.min(1,(t-.5)/.6)), bx=Math.max(0,Math.min(1,(t-1.4)/.45));
+      var html='<div class="tools"><b>↖</b><b class="'+(tool==1?'on':'')+'">↗</b><b class="'+(tool==2?'on':'')+'">▭</b><b>Aa</b><b>①</b><b class="'+(tool==3?'on':'')+'">▦</b><span class="pro">PRO</span></div>'+
+        '<div class="shot"><div class="win"><div class="dots"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></div><b>Staging sign in</b><div class="fld"><span>admin@example.com</span></div><div class="fld"><span>API key</span><span>sk-live-8f2a91c4</span><i class="pix'+(t>2.1?' on':'')+'"></i></div><span class="gow"><span class="go">Sign in</span><i class="box" style="clip-path:inset(0 '+(100-bx*100)+'% 0 0)"></i><svg class="arw" width="120" height="44" viewBox="0 0 120 44"><path d="M116 38 C80 40 40 30 10 12" stroke="#e5484d" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="130" stroke-dashoffset="'+(130*(1-a))+'"/>'+(a>=1?'<path d="M10 12 L22 13 M10 12 L15 23" stroke="#e5484d" stroke-width="3" stroke-linecap="round"/>':'')+'</svg>'+(a>=1?'<span class="lbl">Click here</span>':'')+'</span></div>'+
+        '</div>';
+      set('pv',html);
+      set('fl',t>2.6?'<span class="ok">Saved. The original is kept</span>':'<b>Annotate</b> ⇧⌘A'); set('fr','⌘S save · ⇧⌘S save as new');
+      toast('',0); menu(0);
+    },
+    function(t){ // note
+      var notes=t>1.5; hdr({wide:1,notes:notes}); q('',0);
+      if(!notes){
+        set('rows',row(1,{l:'Hi team, here is the report for week 50. Best regards, Sara',sel:1,dot:'#22a06b',m:'6 min · Mail'})+row(2,{l:'Meeting moved to Thursday at 10, see the agenda',m:'1 h · Mail'})+row(3,{l:'ssh -L 5432:db.internal:5432 bastion',mono:1,m:'yesterday · iTerm'})+row(4,{l:'Q3-report.docx',m:'today · Finder'}));
+        set('pv','<h4>Text</h4><div class="ed">Hi team, here is the report for week 50.\nBest regards,\nSara</div><span class="chipk"><kbd>⌘.</kbd> Actions</span>');
+        set('fl','<b>4 items</b>'); set('fr','⌘. actions');
+      } else {
+        set('rows',row(1,{l:'Weekly report greeting',s:'Hi team, here is the report for week {week}. {signature}',sel:1,dot:'#22a06b',m:'Note'})+row(2,{l:'Deploy command',s:'kubectl rollout restart deploy/{clipboard}',m:'Note'})+row(3,{l:'Meeting invite',s:'Can we meet on {date offset=+1d}?',m:'Note'})+row(4,{l:'Office address',s:'King Fahd Rd, Tower B, floor 12',dot:'#8b5cf6',m:'Note'}));
+        set('pv','<h4>Weekly report greeting</h4><div class="lab">Note</div><div class="ed">Hi team, here is the report for week <span class="var">{week}</span>.\n<span class="var">{signature}</span></div><div class="lab">Pastes as</div><div style="font-size:14.5px;line-height:1.5">Hi team, here is the report for week 50.<br>Best regards,<br>Sara</div>');
+        set('fl','<span class="ok">Converted to a Quick Note</span>'); set('fr','↩ paste · ⌘. actions');
+      }
+      menu(t>.35&&t<1.5, t>.85); toast('',0);
+    }
+  ];
+  function toast(msg,on){if(msg)set('toast',msg);cls('toast','on',on);}
+  function menu(on,hv){cls('menu','on',on);cls('mn','hv',hv);}
+
+  var TOTAL=D*S.length, t0=performance.now(), frozen=null, curScene=-1;
+  function render(T){
+    T=((T%TOTAL)+TOTAL)%TOTAL;
+    var i=Math.floor(T/D), lt=T-i*D;
+    if(i!==curScene){curScene=i;last={};cap.textContent=S[i].c;pb.forEach(function(b,k){b.classList.toggle('on',k===i);b.setAttribute('aria-pressed',k===i?'true':'false');});}
+    pb.forEach(function(b,k){b.querySelector('i').style.width=(k<i?100:k===i?lt/D*100:0)+'%';});
+    scenes[i](lt);
+  }
+  function now(){return (performance.now()-t0)/1000;}
+  function jump(i){
+    if(reduce){render(i*D+D-.05);return;}
+    t0=performance.now()-i*D*1000; if(frozen===null) render(now());
+  }
+  var paused=false,pauseAt=0;
+  root.addEventListener('mouseenter',function(){if(!reduce){paused=true;pauseAt=now();}});
+  root.addEventListener('mouseleave',function(){if(paused){paused=false;t0=performance.now()-pauseAt*1000;}});
+  window.csdSeek=function(sec){frozen=sec;render(sec);};
+  if(reduce){render(D-.05);return;}
+  (function loop(){ if(frozen===null&&!paused) render(now()); requestAnimationFrame(loop); })();
+})();
+</script>
+
     </div>
   </div>
   <div class="hero-pad"></div>
@@ -407,199 +552,6 @@ const faqs = [
 ];
 document.getElementById('faqs').innerHTML = faqs.map(([q,a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('');
 
-const $ = id => document.getElementById(id);
-const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const C = {red:'#e5484d', orange:'#ff9f1a', green:'#2fb36b', blue:'#3b82f6', purple:'#9b6bff'};
-const TAGS = [['red','Urgent'],['blue','Servers'],['green','Personal'],['purple','Clients']];
-function hl(text, words){
-  let t = esc(text);
-  if (!words.length) return t;
-  const re = new RegExp('(' + words.map(w => w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|') + ')','gi');
-  return t.replace(re, '<mark>$1</mark>');
-}
-function row(r, i, words){
-  const cls = ['row', r.sel ? 'sel' : '', r.mk ? 'mk' : ''].join(' ');
-  const lead = r.ck !== undefined ? `<span class="ck${r.ck ? ' on' : ''}">${r.ck || ''}</span>` : `<span class="n">${i < 9 ? i + 1 : ''}</span>`;
-  const dots = `<span class="dots">${(r.tags || []).map(c => `<i style="background:${C[c]}"></i>`).join('')}</span>`;
-  const star = r.star ? '<span class="star">★</span>' : '';
-  const main = r.code ? `<code>${hl(r.text, words)}</code>` : hl(r.text, words);
-  const inside = r.inside ? '<span class="inside">found inside</span>' : '';
-  const sub = r.sub ? `<div class="s">${hl(r.sub, words)}</div>` : '';
-  const badge = r.hits ? `<span class="badge">⌕ ${r.hits}</span>` : '';
-  const from = r.from ? `<span class="from mac"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>${esc(r.from)}</span>` : '';
-  return `<div class="${cls}">${lead}${dots}<div class="t"><div class="l">${star}${r.icon || ''}${main}${inside}</div>${sub}</div><div class="m">${badge}${from}<span>${esc(r.when)}</span><span>${esc(r.app)}</span></div></div>`;
-}
-const doc = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-2px;margin-right:6px"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg>';
-const cloud = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 18h10a4 4 0 0 0 .5-7.97A6 6 0 0 0 6 9.5 4.25 4.25 0 0 0 7 18z"/><path d="M9.5 13.5l2 2 3.5-3.5"/></svg>';
-
-const scenes = [
-  { tab:'Multi-word search', query:'ssh, kubectl', words:['ssh','kubectl'],
-    cap:'Type several words. Items with any of them show up, and items with all of them come first, with a count of each hit.',
-    rows:[
-      {text:'ssh deploy@10.0.4.12 && kubectl get pods -n staging', code:1, tags:['blue'], when:'2 min', app:'Terminal', hits:2, sel:1},
-      {text:'kubectl rollout restart deploy/api -n prod', code:1, tags:['blue'], when:'1 h', app:'Terminal', hits:1},
-      {text:'ssh -L 5432:db.internal:5432 bastion', code:1, tags:['blue'], when:'yesterday', app:'iTerm', hits:1},
-      {text:'Remember: rotate the ssh keys on Friday', tags:['red'], when:'3 days', app:'Notes', hits:1}],
-    foot:() => '<span class="main">5 matches in 4 items</span><span>⌥C case &nbsp; ⌥W word &nbsp; ⌥R regex</span>' },
-  { tab:'Large preview', query:'', words:[], wide:1,
-    cap:'The history opens with a large preview, so long notes and code are easy to read. Press Space or Esc for the compact view.',
-    rows:[
-      {text:'Meeting moved to Thursday 3 pm, same room. Bring the Q3 numbers and the new pricing slides.', tags:['red'], when:'3 min', app:'Slack', sel:1},
-      {text:'ssh deploy@10.0.4.12 -p 2222', code:1, tags:['blue'], when:'1 h', app:'Terminal'},
-      {text:'https://grafana.internal/d/api-latency', when:'4 h', app:'Safari'},
-      {text:'Remember: rotate the ssh keys on Friday', tags:['red'], when:'3 days', app:'Notes'}],
-    preview:() => `<p class="big">Meeting moved to Thursday 3 pm, same room.\nBring the Q3 numbers and the new pricing slides.</p>
-      <div class="find">Find in this item<span style="margin-left:auto">A− &nbsp; A+</span></div>`,
-    foot:() => '<span class="main">Large preview</span><span>Space or Esc: normal view</span>' },
-  { tab:'Search inside files', query:'invoice 2047', words:['invoice','2047'], wide:1,
-    cap:'Copied a file in Finder? Clipsight reads Word, Excel, PowerPoint, PDF and text files, so you find them by what is inside.',
-    rows:[
-      {icon:doc, text:'Q3 Invoices.xlsx', sub:'~/Documents/Finance/Q3 Invoices.xlsx', inside:1, tags:['purple'], when:'2 days', app:'Finder', hits:3, sel:1},
-      {icon:doc, text:'Contract - Acme.pdf', sub:'~/Downloads/Contract - Acme.pdf', inside:1, tags:['purple'], when:'1 week', app:'Finder', hits:1},
-      {text:'Invoice 2047 sent, waiting for payment', when:'2 weeks', app:'Mail', hits:2}],
-    preview:() => `<h4>Q3 Invoices.xlsx</h4><div class="loc">~/Documents/Finance/Q3 Invoices.xlsx</div>
-      <div class="find">Find in this item: <b>2047</b><span style="margin-left:auto">1 of 2</span></div>
-      <pre>${hl('Invoice   Client      Amount\n2045      Northwind   980.00\n2046      Globex      3,100.00\n2047      Acme Corp   1,240.00\n2048      Initech     760.00\nTotal     invoice 2047 due 30 Dec', ['invoice','2047'])}</pre>`,
-    foot:() => '<span class="main">6 matches in 3 items</span><span>Searched text and 38 copied files</span>' },
-  { tab:'Tags', query:'', words:[], legend:1,
-    cap:'Colour tags you can name. Tag by hand, or tag everything from one app automatically. Click a tag or press ⌥1 to ⌥7 to filter.',
-    head:'<span class="chip"><span class="d" style="background:#3b82f6"></span>Servers ✕</span>',
-    rows:[
-      {text:'ssh deploy@10.0.4.12 -p 2222', code:1, tags:['blue'], when:'2 min', app:'Terminal', sel:1},
-      {text:'kubectl get pods -n staging', code:1, tags:['blue','red'], when:'1 h', app:'Terminal'},
-      {text:'https://grafana.internal/d/api-latency', tags:['blue'], when:'4 h', app:'Safari'},
-      {text:'pg_dump -Fc app_prod > prod.dump', code:1, tags:['blue'], when:'yesterday', app:'Terminal'}],
-    foot:() => '<span class="main">Showing Servers only</span><span>Everything from Terminal is tagged Servers automatically</span>' },
-  { tab:'Annotate images', query:'', words:[], wide:1, steps:2, pro:1,
-    cap:'Pro: mark up a screenshot right in the preview. Draw, highlight, add arrows, boxes, text and numbered steps, or pixelate a secret, then save or copy.',
-    rows:k => [
-      {text: k ? 'Annotated: Staging login' : 'Staging login', sub:'1440 × 900', tags:['purple'], when:'now', app: k ? 'Annotated' : 'Screenshot', sel:1},
-      {text:'Q3 roadmap slide', sub:'1920 × 1080', when:'1 h', app:'Keynote'},
-      {text:'Error: connection refused on port 5432', code:1, tags:['red'], when:'2 h', app:'Terminal'},
-      {text:'Chrome image, 1280 × 720', when:'yesterday', app:'Chrome'}],
-    preview:k => `<div class="an-tb"><i>↖</i><i>✎</i><i>▬</i><i class="${k?'on':''}">↗</i><i>╱</i><i>▭</i><i>◯</i><i>Aa</i><i>❶</i><i>▦</i><i>⌗</i>
-      <span class="dv"></span><span class="sw on" style="background:#e5484d"></span><span class="sw" style="background:#ff9f1a"></span><span class="sw" style="background:#ffd84d"></span><span class="sw" style="background:#3b82f6"></span><span class="pro">PRO</span></div>
-      <div class="canvas${k?' go':''}"><svg class="ann" viewBox="0 0 160 100" font-family="Inter,sans-serif">
-          <defs><pattern id="px" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="4" fill="#c4cad8"/><rect width="2" height="2" fill="#9aa3b8"/><rect x="2" y="2" width="2" height="2" fill="#9aa3b8"/></pattern>
-          <filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="1.5" stdDeviation="2" flood-color="#141e3c" flood-opacity=".14"/></filter></defs>
-          <rect x="16" y="9" width="128" height="82" rx="4" fill="#fff" filter="url(#sh)"/>
-          <circle cx="22" cy="15" r="1.3" fill="#ff5f57"/><circle cx="26" cy="15" r="1.3" fill="#febc2e"/><circle cx="30" cy="15" r="1.3" fill="#28c840"/>
-          <text x="21" y="26" font-size="5" font-weight="700" fill="#1d1838">Staging sign in</text>
-          <rect x="21" y="31" width="118" height="9" rx="1.5" fill="#fff" stroke="#e3e1ee" stroke-width=".5"/>
-          <text x="24" y="37" font-size="4" fill="#3b3755" font-family="ui-monospace,Menlo,monospace">admin@example.com</text>
-          <rect x="21" y="44" width="118" height="9" rx="1.5" fill="#fff" stroke="#e3e1ee" stroke-width=".5"/>
-          <text x="24" y="50" font-size="4" fill="#3b3755" font-family="ui-monospace,Menlo,monospace">API key</text>
-          <text x="136" y="50" font-size="4" fill="#3b3755" text-anchor="end" font-family="ui-monospace,Menlo,monospace">sk_test_51Hx9QeLk2</text>
-          <rect x="21" y="58" width="22" height="9" rx="1.5" fill="#3b82f6"/><text x="32" y="63.8" font-size="3.8" font-weight="600" fill="#fff" text-anchor="middle">Sign in</text>
-          <rect class="fx a1" x="94" y="45" width="44" height="7" rx="1" fill="url(#px)"/>
-          <path class="d a4" d="M24 35.5 L62 35.5" fill="none" stroke="#ffd84d" stroke-opacity=".55" stroke-width="5" stroke-linecap="round"/>
-          <rect class="d a2" x="19" y="56" width="26" height="13" rx="2" fill="none" stroke="#e5484d" stroke-width="1.2"/>
-          <path class="d a3" d="M70 82 L47 67" fill="none" stroke="#e5484d" stroke-width="1.4" stroke-linecap="round"/>
-          <path class="d a3" d="M47 67 L53 67.4 M47 67 L49.4 72.5" fill="none" stroke="#e5484d" stroke-width="1.4" stroke-linecap="round"/>
-          <g class="fx a5"><circle cx="18" cy="56" r="3.6" fill="#e5484d"/><text x="18" y="57.6" text-anchor="middle" font-size="4.4" font-weight="700" fill="#fff">1</text></g>
-          <g class="fx a5"><rect x="71" y="79" width="25" height="7.5" rx="1.5" fill="#fff" filter="url(#sh)"/><text x="83.5" y="84.3" text-anchor="middle" font-size="4" font-weight="700" fill="#e5484d">Click here</text></g>
-        </svg>
-      </div>`,
-    foot:k => k ? '<span class="flash">Saved. The original is kept</span><span class="sp">⇧⌘A annotate &nbsp; ⌘S save &nbsp; ⇧⌘S save as new</span>'
-      : '<span class="main">1440 × 900 px</span><span>⇧⌘A annotate</span>' },
-  { tab:'Text editing', query:'', words:[], wide:1, steps:2, pro:1,
-    cap:'Pro: press ⌘E to edit any clip with bold, italic, underline, colour, font and size. It pastes with its formatting.',
-    rows:[
-      {text:'Thanks for your order! Your invoice is attached.', tags:['green'], when:'10 min', app:'Mail', sel:1},
-      {text:'Invoice 2047 sent, waiting for payment', when:'2 weeks', app:'Mail'},
-      {text:'Weekly standup notes', when:'1 h', app:'Notes'}],
-    preview:k => `<div class="tb"><b class="${k?'on':''}">B</b><b><i>I</i></b><b class="${k?'on':''}"><u>U</u></b><b><s>S</s></b>
-      <span class="sw" style="background:#1d1838"></span><span class="sw${k?' on':''}" style="background:#3b82f6"></span><span class="sw" style="background:#e5484d"></span><span class="sw" style="background:#2fb36b"></span>
-      <span class="sel">Avenir Next</span><span class="sel">16</span><span class="pro">PRO</span></div>
-      <div class="ed">${k ? '<b style="color:#3b82f6"><u>Thanks for your order!</u></b> Your invoice is attached.' : 'Thanks for your order! Your invoice is attached.'}
-      <div class="save"><span>Cancel</span><span class="go">Save</span></div></div>`,
-    foot:k => k ? '<span class="flash">Saved with formatting</span><span class="sp">Pastes as rich text in Mail, Pages and Word</span>' : '<span class="main">Editing</span><span>⌘B bold &nbsp; ⌘I italic &nbsp; ⌘U underline</span>' },
-  { tab:'Quick notes', query:'', words:[], seg:2, pro:1, steps:2,
-    cap:'Pro: save text you reuse as named notes. Placeholders like {date} and {signature} fill in when you paste.',
-    rows:[
-      {text:'Weekly report greeting', sub:'Hi team, here is the report for week {week}. {signature}', tags:['green'], when:'', app:'Note', sel:1},
-      {text:'Deploy command', sub:'kubectl rollout restart deploy/{clipboard}', tags:['blue'], when:'', app:'Note'},
-      {text:'Meeting invite', sub:'Can we meet on {date offset=+1d}?', when:'', app:'Note'},
-      {text:'Office address', sub:'King Fahd Rd, Tower B, floor 12', tags:['purple'], when:'', app:'Note'}],
-    foot:k => k ? '<span class="flash">Pasted with week 50 and your signature</span><span class="sp">↩ paste &nbsp; ⌘. actions</span>'
-      : '<span class="main">4 notes</span><span>⌘N new note &nbsp; ⌘U convert a clip &nbsp; ⌘. actions</span>' },
-  { tab:'Select and combine', query:'', words:[], steps:2,
-    cap:'Tick a few items and paste them together, or combine them into one new item, in the order you picked them.',
-    rows:k => {
-      const base = [
-        {text:'Name: Sara Ali', ck:1, mk:1, when:'5 min', app:'Safari'},
-        {text:'Phone: +966 55 000 0000', ck:2, mk:1, when:'6 min', app:'Safari'},
-        {text:'Weekly standup notes', ck:0, when:'1 h', app:'Notes'},
-        {text:'Address: King Fahd Rd, Riyadh', ck:3, mk:1, when:'8 min', app:'Maps'}];
-      if (!k) return base;
-      return [{text:'Name: Sara Ali  ·  Phone: +966 55 000 0000  ·  Address: King Fahd Rd, Riyadh', sub:'3 items combined', tags:['green'], when:'now', app:'Combined', sel:1}]
-        .concat(base.map(r => ({...r, ck:undefined, mk:0})));
-    },
-    foot:k => k ? '<span class="flash">Combined 3 items into a new item</span><span class="sp">↩ paste &nbsp; ⌘. actions</span>'
-      : '<span class="main">3 selected</span><span class="mini">Paste ↩</span><span class="mini">Copy ⌘C</span><span class="mini go">Combine ⌘J</span><span class="mini">Pin</span><span class="mini">Done</span>' },
-  { tab:'iCloud sync', query:'', words:[], steps:2,
-    cap:'Pro keeps every Mac in step through your own iCloud Drive. Copy on the Mac mini, paste on the MacBook.',
-    rows:k => {
-      const base = [
-        {text:'Meeting moved to Thursday 3 pm, same room', tags:['red'], when:'3 h', app:'Slack'},
-        {text:'https://github.com/notifications', when:'5 h', app:'Safari'},
-        {text:'git log --oneline --graph', code:1, tags:['blue'], when:'yesterday', app:'Terminal'}];
-      return k ? [{text:'Flight SV1021, gate B7, boards 18:40', when:'now', app:'Mail', from:'Mac mini', sel:1, tags:['green']}].concat(base) : base.map((r,i) => ({...r, sel:i===0}));
-    },
-    foot:k => `<span class="sync">${cloud}${k ? 'Synced just now' : 'Synced 30 s ago'}</span><span>MacBook Pro, Mac mini</span><span class="sp">${k ? '1 new item from Mac mini' : ''}</span>` }
-];
-
-const DUR = 7000;
-let cur = 0, timers = [], paused = false;
-const demo = $('demo');
-$('tabs').innerHTML = scenes.map((sc,i) => `<button role="tab" data-i="${i}"><span>${sc.tab}</span><span class="bar"><i></i></span></button>`).join('');
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-demo.style.setProperty('--dur', DUR + 'ms');
-
-function paint(i, k, typed, anim){
-  const sc = scenes[i];
-  const rows = typeof sc.rows === 'function' ? sc.rows(k) : sc.rows;
-  const words = typed === undefined ? sc.words : sc.words.filter(w => typed.toLowerCase().includes(w));
-  const shown = typed === undefined || typed === sc.query ? rows : rows.filter(r => !words.length || words.some(w => (r.text + (r.sub||'')).toLowerCase().includes(w)) || r.inside);
-  $('q').innerHTML = (typed ?? sc.query) ? esc(typed ?? sc.query) : '<span class="ph">Search clipboard history</span>';
-  $('hx').innerHTML = sc.head || '';
-  $('legend').innerHTML = sc.legend ? TAGS.map(([c,n],j) => `<span class="chip" style="${c==='blue'?'background:#dbe7ff;color:#1f4fb8':''}"><span class="d" style="background:${C[c]}"></span>${n} <span style="opacity:.6">⌥${j+1}</span></span>`).join('') : '';
-  $('legend').style.display = sc.legend ? '' : 'none';
-  const body = $('body');
-  body.className = 'p-body' + (sc.wide ? ' wide' : '') + (anim ? ' anim' : '');
-  body.innerHTML = `<div class="rows">${shown.map((r,j) => row(r,j,words)).join('')}</div>` + (sc.wide ? `<div class="prev">${sc.preview(k)}</div>` : '');
-  const lock = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
-  $('seg').innerHTML = ['Recent','Most copied','Notes'].map((t,j) => `<b class="${(sc.seg||0)===j?'on':''}">${t}</b>`).join('') + `<b class="lk" title="Hidden">${lock}</b>`;
-  $('foot').innerHTML = sc.foot(k);
-}
-function clear(){ timers.forEach(clearTimeout); timers = []; }
-function later(fn, ms){ timers.push(setTimeout(fn, ms)); }
-function show(i, auto){
-  clear(); cur = i;
-  document.querySelectorAll('#tabs button').forEach((b,j) => { b.classList.toggle('on', j===i); b.setAttribute('aria-selected', j===i); });
-  const btn = document.querySelector(`#tabs button[data-i="${i}"] .bar i`); if (btn){ btn.style.animation='none'; void btn.offsetWidth; btn.style.animation=''; }
-  const sc = scenes[i];
-  $('cap').textContent = sc.cap;
-  if (reduce) { paint(i, sc.steps ? 1 : 0); return; }
-  if (sc.query) {
-    let n = 0; paint(i, 0, '', true);
-    const type = () => { n++; paint(i, 0, sc.query.slice(0,n)); if (n < sc.query.length) later(type, 95); };
-    later(type, 300);
-  } else {
-    paint(i, 0, undefined, true);
-    if (sc.steps) later(() => paint(i, 1, undefined, true), 3000);
-  }
-  if (auto !== false) later(next, DUR);
-}
-function next(){ if (paused) { later(next, 1000); return; } show((cur + 1) % scenes.length); }
-$('tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) show(+b.dataset.i); });
-$('tabs').addEventListener('keydown', e => {
-  if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { const n = (cur + (e.key === 'ArrowRight' ? 1 : scenes.length - 1)) % scenes.length; show(n); document.querySelectorAll('#tabs button')[n].focus(); }
-});
-const panel = demo.querySelector('.panel');
-panel.addEventListener('mouseenter', () => { paused = true; demo.classList.add('paused'); });
-panel.addEventListener('mouseleave', () => { paused = false; demo.classList.remove('paused'); });
-show(0, !reduce);
 }
 </script>
 </body>
