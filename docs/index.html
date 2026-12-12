@@ -319,7 +319,7 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
           <li>Text formatting</li>
           <li>iCloud sync between your devices</li>
           <li>Backup, restore and automatic backups</li>
-          <li>Hidden clips and Most used</li>
+          <li>Hidden clips and Quick notes</li>
           <li>Pro themes</li>
           <li>Custom shortcuts</li>
           <li>New features</li>
@@ -370,6 +370,7 @@ const ic = {
   stack:'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',
   lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
   term:'<path d="M4 17l6-5-6-5"/><path d="M12 19h8"/>',
+  note:'<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h5"/>',
   chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
   filter:'<path d="M3 5h18l-7 8v6l-4 2v-8z"/>',
   save:'<path d="M5 3h11l3 3v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M7 3v5h8V3M7 21v-7h10v7"/>',
@@ -388,7 +389,8 @@ const feats = [
   ['filter','Filter by type','Show only text, images, files, links or emails with <kbd>⌥T</kbd>.'],
   ['chart','Most copied','Every clip shows how many times you copied it. The Most copied tab puts your favourites first.'],
   ['save','Save to file','Save any clip with <kbd>⌘S</kbd>: text as .txt, images as .png, files as a copy.'],
-  ['lock','Hidden tab','Pro: hide sensitive items behind a PIN, and keep a Most used tab for the clips you pick.'],
+  ['lock','Hidden tab','Pro: hide sensitive clips and notes behind a PIN.'],
+  ['note','Quick notes','Pro: keep text you reuse as named notes that never expire. Placeholders like {date}, {clipboard} or your own {signature} fill in when you paste.'],
   ['term','Shell history import','Bring in your zsh or bash history, or a document split into lines, and search it like anything you copied.']
 ];
 document.getElementById('grid').innerHTML = feats.map(([i,t,d]) =>
@@ -511,14 +513,15 @@ const scenes = [
       <div class="ed">${k ? '<b style="color:#3b82f6"><u>Thanks for your order!</u></b> Your invoice is attached.' : 'Thanks for your order! Your invoice is attached.'}
       <div class="save"><span>Cancel</span><span class="go">Save</span></div></div>`,
     foot:k => k ? '<span class="flash">Saved with formatting</span><span class="sp">Pastes as rich text in Mail, Pages and Word</span>' : '<span class="main">Editing</span><span>⌘B bold &nbsp; ⌘I italic &nbsp; ⌘U underline</span>' },
-  { tab:'Most used', query:'', words:[], seg:2, pro:1,
-    cap:'Pro: keep the clips you reach for most in their own tab. Press ⌘U to add one, and Tab to switch tabs.',
+  { tab:'Quick notes', query:'', words:[], seg:2, pro:1, steps:2,
+    cap:'Pro: save text you reuse as named notes. Placeholders like {date} and {signature} fill in when you paste.',
     rows:[
-      {text:'Best regards,\nSara', star:1, tags:['green'], when:'today', app:'Mail', sel:1},
-      {text:'kubectl get pods -A -o wide', code:1, star:1, tags:['blue'], when:'2 days', app:'Terminal'},
-      {text:'https://doubando.gumroad.com/l/clipsight', star:1, when:'1 week', app:'Safari'},
-      {text:'Riyadh office: King Fahd Rd, Tower B, floor 12', star:1, tags:['purple'], when:'2 weeks', app:'Notes'}],
-    foot:() => '<span class="main">4 items in Most used</span><span>⌘U add or remove &nbsp; Tab switch tabs</span>' },
+      {text:'Weekly report greeting', sub:'Hi team, here is the report for week {week}. {signature}', tags:['green'], when:'', app:'Note', sel:1},
+      {text:'Deploy command', sub:'kubectl rollout restart deploy/{clipboard}', tags:['blue'], when:'', app:'Note'},
+      {text:'Meeting invite', sub:'Can we meet on {date offset=+1d}?', when:'', app:'Note'},
+      {text:'Office address', sub:'King Fahd Rd, Tower B, floor 12', tags:['purple'], when:'', app:'Note'}],
+    foot:k => k ? '<span class="flash">Pasted with week 50 and your signature</span><span class="sp">↩ paste &nbsp; ⌘. actions</span>'
+      : '<span class="main">4 notes</span><span>⌘N new note &nbsp; ⌘U convert a clip &nbsp; ⌘. actions</span>' },
   { tab:'Select and combine', query:'', words:[], steps:2,
     cap:'Tick a few items and paste them together, or combine them into one new item, in the order you picked them.',
     rows:k => {
@@ -531,7 +534,7 @@ const scenes = [
       return [{text:'Name: Sara Ali  ·  Phone: +966 55 000 0000  ·  Address: King Fahd Rd, Riyadh', sub:'3 items combined', tags:['green'], when:'now', app:'Combined', sel:1}]
         .concat(base.map(r => ({...r, ck:undefined, mk:0})));
     },
-    foot:k => k ? '<span class="flash">Combined 3 items into a new item</span><span class="sp">↩ paste &nbsp; ⌘K actions</span>'
+    foot:k => k ? '<span class="flash">Combined 3 items into a new item</span><span class="sp">↩ paste &nbsp; ⌘. actions</span>'
       : '<span class="main">3 selected</span><span class="mini">Paste ↩</span><span class="mini">Copy ⌘C</span><span class="mini go">Combine ⌘J</span><span class="mini">Pin</span><span class="mini">Done</span>' },
   { tab:'iCloud sync', query:'', words:[], steps:2,
     cap:'Pro keeps every Mac in step through your own iCloud Drive. Copy on the Mac mini, paste on the MacBook.',
@@ -565,7 +568,7 @@ function paint(i, k, typed, anim){
   body.className = 'p-body' + (sc.wide ? ' wide' : '') + (anim ? ' anim' : '');
   body.innerHTML = `<div class="rows">${shown.map((r,j) => row(r,j,words)).join('')}</div>` + (sc.wide ? `<div class="prev">${sc.preview(k)}</div>` : '');
   const lock = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
-  $('seg').innerHTML = ['Recent','Most copied','★ Most used'].map((t,j) => `<b class="${(sc.seg||0)===j?'on':''}">${t}</b>`).join('') + `<b class="lk" title="Hidden">${lock}</b>`;
+  $('seg').innerHTML = ['Recent','Most copied','Notes'].map((t,j) => `<b class="${(sc.seg||0)===j?'on':''}">${t}</b>`).join('') + `<b class="lk" title="Hidden">${lock}</b>`;
   $('foot').innerHTML = sc.foot(k);
 }
 function clear(){ timers.forEach(clearTimeout); timers = []; }
