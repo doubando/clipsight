@@ -23,7 +23,7 @@ Press **⌥⌘C**, type a word, press **Return** to paste. Clipsight saves text,
 - **Select and combine.** Tick a few items and paste them together, or merge them into one new item.
 - **Clean up text.** Remove formatting, hyperlinks or every URL before you paste.
 - **Hidden tab** (Pro) behind a 4-digit PIN for tokens, keys and private notes.
-- **Quick notes** (Pro): named notes for text you reuse. Placeholders like `{date}`, `{clipboard}` or your own `{signature}` fill in when you paste.
+- **Quick notes** (Pro): named notes for text you reuse. Variables like `{date}`, `{clipboard}` or your own `{signature}` (Settings > Variables) fill in when you paste.
 - **Text formatting** (Pro): bold, colour and fonts.
 - **Annotate images** (Pro): pen, highlighter, arrows, shapes, text, steps, pixelate and crop.
 - **Search text in images** (Pro), read on your Mac.
@@ -45,7 +45,8 @@ Press **⌥⌘C**, type a word, press **Return** to paste. Clipsight saves text,
 | Text formatting | | ✓ |
 | iCloud sync between your devices | | ✓ |
 | Backup, restore and automatic backups | | ✓ |
-| Hidden clips and Quick notes | | ✓ |
+| Quick notes with variables (`{date}`, `{signature}`) | | ✓ |
+| Hidden clips and notes | | ✓ |
 | Pro themes | | ✓ |
 | Custom shortcuts | | ✓ |
 | New features | Bug fixes | ✓ |

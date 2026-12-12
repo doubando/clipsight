@@ -319,7 +319,8 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
           <li>Text formatting</li>
           <li>iCloud sync between your devices</li>
           <li>Backup, restore and automatic backups</li>
-          <li>Hidden clips and Quick notes</li>
+          <li>Quick notes with variables like {date} and {signature}</li>
+          <li>Hidden clips and notes</li>
           <li>Pro themes</li>
           <li>Custom shortcuts</li>
           <li>New features</li>
@@ -390,7 +391,7 @@ const feats = [
   ['chart','Most copied','Every clip shows how many times you copied it. The Most copied tab puts your favourites first.'],
   ['save','Save to file','Save any clip with <kbd>⌘S</kbd>: text as .txt, images as .png, files as a copy.'],
   ['lock','Hidden tab','Pro: hide sensitive clips and notes behind a PIN.'],
-  ['note','Quick notes','Pro: keep text you reuse as named notes that never expire. Placeholders like {date}, {clipboard} or your own {signature} fill in when you paste.'],
+  ['note','Quick notes','Pro: keep text you reuse as named notes that never expire. Variables like {date}, {clipboard} or your own {signature} (Settings > Variables) fill in when you paste.'],
   ['term','Shell history import','Bring in your zsh or bash history, or a document split into lines, and search it like anything you copied.']
 ];
 document.getElementById('grid').innerHTML = feats.map(([i,t,d]) =>
