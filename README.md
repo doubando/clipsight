@@ -18,6 +18,9 @@ Press **⌥⌘C**, type a word, press **Return** to paste. Clipsight saves text,
 - **Search that keeps up.** Type several words and every item with any of them shows up, best matches first, with a count of each hit. Match case, whole word and regex when you need them.
 - **Files and their contents.** Files copied in Finder are kept with their location. Pro also searches inside Word, Excel, PowerPoint, PDF and text files.
 - **Large preview** with find in item and text size controls.
+- **Open** any item with ⌘O: files in their app, links in the browser. **Open With**, **Share** and **Print** are Pro.
+- **Type filters.** Type `:pdf invoice` to search only PDFs. Also `:image`, `:word`, `:excel`, `:file`, `:link`, `:email` and `:text`. ⌘: clears the search.
+- **Undo** with ⌘Z: bring back a deleted item, or undo a pin, tag, rename, combine or edit. ⇧⌘Z redoes it.
 - **Pins** for the snippets you paste every day.
 - **Colour tags.** Name them, tag by hand or tag everything from one app automatically, then filter with ⌥1 to ⌥7.
 - **Select and combine.** Tick a few items and paste them together, or merge them into one new item.
@@ -39,9 +42,11 @@ Press **⌥⌘C**, type a word, press **Return** to paste. Clipsight saves text,
 | History | 30 days | Unlimited |
 | Search, filters, tags, pins, Most copied | ✓ | ✓ |
 | Plain text editing, rename, combine, save to file | ✓ | ✓ |
+| Open items, typed filters like `:pdf`, undo and redo | ✓ | ✓ |
 | Updates | ✓ | ✓ |
 | Search text and annotate images | | ✓ |
 | Search inside files | | ✓ |
+| Open With, share and print | | ✓ |
 | Text formatting | | ✓ |
 | iCloud sync between your devices | | ✓ |
 | Backup, restore and automatic backups | | ✓ |

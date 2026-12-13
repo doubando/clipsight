@@ -438,7 +438,9 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
         <ul>
           <li>Last 30 days of history</li>
           <li>Search with case, word and regex</li>
-          <li>Filter by type</li>
+          <li>Filter by type, or type :pdf</li>
+          <li>Open items in their app</li>
+          <li>Undo and redo</li>
           <li>Colour tags</li>
           <li>Pins</li>
           <li>Most copied</li>
@@ -461,6 +463,7 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
           <li>Unlimited history</li>
           <li>Search text and annotate images</li>
           <li>Search inside files</li>
+          <li>Open With, share and print</li>
           <li>Text formatting</li>
           <li>iCloud sync between your devices</li>
           <li>Backup, restore and automatic backups</li>
@@ -520,6 +523,7 @@ const ic = {
   chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
   filter:'<path d="M3 5h18l-7 8v6l-4 2v-8z"/>',
   save:'<path d="M5 3h11l3 3v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M7 3v5h8V3M7 21v-7h10v7"/>',
+  undo:'<path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>',
   wand:'<path d="M15 4V2M15 10V8M11 6h2M17 6h2"/><path d="M3 21l12-12"/>'
 };
 const feats = [
@@ -533,6 +537,9 @@ const feats = [
   ['stack','Select several, combine','Tick a few items and paste them together, or combine them into one new item.'],
   ['wand','Clean up text','Remove formatting, hyperlinks or every URL before you paste. Edit or rename any item. Pro adds text formatting.'],
   ['filter','Filter by type','Show only text, images, files, links or emails with <kbd>⌥T</kbd>.'],
+  ['filter','Typed filters','Type <kbd>:pdf invoice</kbd> to search only PDFs. Also :image, :word, :excel, :link and more. <kbd>⌘:</kbd> clears the search.'],
+  ['file','Open, share and print','<kbd>⌘O</kbd> opens a file in its app or a link in the browser. Pro adds Open With, Share and Print.'],
+  ['undo','Undo','Deleted the wrong item? <kbd>⌘Z</kbd> brings it back. It also undoes pins, tags, renames, combines and edits.'],
   ['chart','Most copied','Every clip shows how many times you copied it. The Most copied tab puts your favourites first.'],
   ['save','Save to file','Save any clip with <kbd>⌘S</kbd>: text as .txt, images as .png, files as a copy.'],
   ['lock','Hidden tab','Pro: hide sensitive clips and notes behind a PIN.'],
