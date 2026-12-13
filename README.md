@@ -20,13 +20,15 @@ Press **⌥⌘C**, type a word, press **Return** to paste. Clipsight saves text,
 - **Large preview** with find in item and text size controls.
 - **Open** any item with ⌘O: files in their app, links in the browser. **Open With**, **Share** and **Print** are Pro.
 - **Type filters.** Type `:pdf invoice` to search only PDFs. Also `:image`, `:word`, `:excel`, `:file`, `:link`, `:email` and `:text`. ⌘: clears the search.
+- **Most copied first** with ⌥0 or `:most`, for clips and notes.
+- **Filter by Mac** (Pro): type `:pc`, `:computer` or `:device` and choose a Mac to see only what you copied there.
 - **Undo** with ⌘Z: bring back a deleted item, or undo a pin, tag, rename, combine or edit. ⇧⌘Z redoes it.
 - **Pins** for the snippets you paste every day.
 - **Colour tags.** Name them, tag by hand or tag everything from one app automatically, then filter with ⌥1 to ⌥7.
 - **Select and combine.** Tick a few items and paste them together, or merge them into one new item.
 - **Clean up text.** Remove formatting, hyperlinks or every URL before you paste.
 - **Hidden tab** (Pro) behind a 4-digit PIN for tokens, keys and private notes.
-- **Quick notes** (Pro): named notes for text you reuse. Variables like `{date}`, `{clipboard}` or your own `{signature}` (Settings > Variables) fill in when you paste.
+- **Quick notes** (Pro): named notes for text you reuse, with headings, bullets, checkboxes, code blocks, quotes, links, pictures and files. They keep their formatting in apps that support it and paste as Markdown in plain text apps. Variables like `{date}`, `{clipboard}` or your own `{signature}` (Settings > Variables) fill in when you paste.
 - **Text formatting** (Pro): bold, colour and fonts.
 - **Annotate images** (Pro): pen, highlighter, arrows, shapes, text, steps, pixelate and crop.
 - **Search text in images** (Pro), read on your Mac.
@@ -48,9 +50,9 @@ Press **⌥⌘C**, type a word, press **Return** to paste. Clipsight saves text,
 | Search inside files | | ✓ |
 | Open With, share and print | | ✓ |
 | Text formatting | | ✓ |
-| iCloud sync between your devices | | ✓ |
+| iCloud sync between your devices, filter by Mac | | ✓ |
 | Backup, restore and automatic backups | | ✓ |
-| Quick notes with variables (`{date}`, `{signature}`) | | ✓ |
+| Quick notes with formatting, checklists, files and variables (`{date}`, `{signature}`) | | ✓ |
 | Hidden clips and notes | | ✓ |
 | Pro themes | | ✓ |
 | Custom shortcuts | | ✓ |
