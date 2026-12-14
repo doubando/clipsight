@@ -25,10 +25,10 @@ Press **⌥⌘C**, type a word, press **Return** to paste. Clipsight saves text,
 - **Undo** with ⌘Z: bring back a deleted item, or undo a pin, tag, rename, combine or edit. ⇧⌘Z redoes it.
 - **Pins** for the snippets you paste every day.
 - **Colour tags.** Name them, tag by hand or tag everything from one app automatically, then filter with ⌥1 to ⌥7.
-- **Select and combine.** Tick a few items and paste them together, or merge them into one new item.
+- **Select and combine.** Tick a few items and paste them together, or merge them into one new item. With Pro, text and pictures go together into one clip or note.
 - **Clean up text.** Remove formatting, hyperlinks or every URL before you paste.
 - **Hidden tab** (Pro) behind a 4-digit PIN for tokens, keys and private notes.
-- **Quick notes** (Pro): named notes for text you reuse, with headings, bullets, checkboxes, code blocks, quotes, links, pictures and files. They keep their formatting in apps that support it and paste as Markdown in plain text apps. Variables like `{date}`, `{clipboard}` or your own `{signature}` (Settings > Variables) fill in when you paste.
+- **Quick notes** (Pro): named notes for text you reuse, with headings, bullets, checkboxes, tables, code blocks, quotes, links, pictures and files. They keep their formatting in apps that support it and paste as Markdown in plain text apps. Variables like `{date}`, `{clipboard}` or your own `{signature}` (Settings > Variables) fill in when you paste.
 - **Text formatting** (Pro): bold, colour and fonts.
 - **AI on your Mac** (Pro, Apple silicon): ask questions about your clips and notes (⌥A), or press ⌘I to summarize, translate, fix grammar, rewrite, or make a checklist or a table. It also works on the text in pictures. It works without sending your clips anywhere.
 - **Annotate images** (Pro): pen, highlighter, arrows, shapes, text, steps, pixelate and crop.
