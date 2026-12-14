@@ -30,7 +30,7 @@ Press **⌥⌘C**, type a word, press **Return** to paste. Clipsight saves text,
 - **Hidden tab** (Pro) behind a 4-digit PIN for tokens, keys and private notes.
 - **Quick notes** (Pro): named notes for text you reuse, with headings, bullets, checkboxes, code blocks, quotes, links, pictures and files. They keep their formatting in apps that support it and paste as Markdown in plain text apps. Variables like `{date}`, `{clipboard}` or your own `{signature}` (Settings > Variables) fill in when you paste.
 - **Text formatting** (Pro): bold, colour and fonts.
-- **AI on your Mac** (Pro, Apple silicon): ask questions about your clips and notes, fix grammar, rewrite, summarize and translate. It works without sending your clips anywhere.
+- **AI on your Mac** (Pro, Apple silicon): ask questions about your clips and notes (⌥A), or press ⌘I to summarize, translate, fix grammar, rewrite, or make a checklist or a table. It also works on the text in pictures. It works without sending your clips anywhere.
 - **Annotate images** (Pro): pen, highlighter, arrows, shapes, text, steps, pixelate and crop.
 - **Search text in images** (Pro), read on your Mac.
 - **Rename** any item. Images show their size.
@@ -88,6 +88,6 @@ No account, no tracking, no server. Your history is saved on your Mac in `~/Libr
 
 ## Help
 
-Found a bug or have an idea? [Open an issue](https://github.com/doubando/clipsight/issues). Pro license questions: reply to your Gumroad receipt email.
+Found a bug or have an idea? [Open an issue](https://github.com/doubando/clipsight/issues). With Pro, you can also reply to your Gumroad receipt email. Settings > Support saves a diagnostics report you can attach. It has no clips, notes, passwords or license keys, but anything you attach to an issue is public.
 
 This repository holds releases and the website. The source code is not public.
