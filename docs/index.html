@@ -457,7 +457,7 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
       </div>
       <div class="card pro">
         <h3>Pro <span class="tag">One time</span></h3>
-        <div class="price">$19 <small>once, not yearly</small></div>
+        <div class="price">$19 <small>once, for 2 Macs</small></div>
         <p class="sub">Everything in Free, plus:</p>
         <ul>
           <li>Unlimited history</li>
@@ -469,10 +469,11 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
           <li>Backup, restore and automatic backups</li>
           <li>Quick notes with checklists, files, code and variables like {date}</li>
           <li>Hidden clips and notes</li>
+          <li>AI that runs on your Mac: ask your clips, translate, fix and rewrite text (Apple silicon)</li>
           <li>Pro themes</li>
           <li>Custom shortcuts</li>
           <li>New features</li>
-          <li>3 Macs per key</li>
+          <li>2 Macs per key, or 4 Macs for $29</li>
         </ul>
         <a class="btn amber" href="https://doubando.gumroad.com/l/clipsight">Buy Clipsight Pro</a>
       </div>
@@ -552,10 +553,10 @@ document.getElementById('grid').innerHTML = feats.map(([i,t,d]) =>
 
 const faqs = [
   ['Is Free really free?','Yes. No trial period and no time limit. Free shows your last 30 days and has every everyday feature.'],
-  ['What does one time mean?','You pay $19 once and keep Pro. There is no yearly renewal.'],
+  ['What does one time mean?','You pay $19 once for 2 Macs, or $29 for 4 Macs, and keep Pro. There is no yearly renewal.'],
   ['How do I get my key into the app?','After you buy, Gumroad emails you a license key. Paste it in Clipsight > Settings > Pro and click Activate.'],
   ['Why does macOS warn me the first time?','Clipsight is not notarized by Apple yet, so macOS asks you to confirm once under Privacy & Security. After that it opens normally.'],
-  ['Can I move to a new Mac?','Yes. Make a backup on the old Mac, restore it on the new one, and enter the same key. One key works on 3 Macs. If you run out, reply to your receipt email and the key will be reset.'],
+  ['Can I move to a new Mac?','Yes. Make a backup on the old Mac, restore it on the new one, and enter the same key. One key works on 2 Macs, or on 4 with the 4-Mac license. If you run out, reply to your receipt email and the key will be reset.'],
   ['Where is my data?','In ~/Library/Application Support/Clipsight on your Mac, as an SQLite file and image files. Sync, when on, adds a Clipsight folder in your iCloud Drive.']
 ];
 document.getElementById('faqs').innerHTML = faqs.map(([q,a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('');

@@ -30,6 +30,7 @@ Press **⌥⌘C**, type a word, press **Return** to paste. Clipsight saves text,
 - **Hidden tab** (Pro) behind a 4-digit PIN for tokens, keys and private notes.
 - **Quick notes** (Pro): named notes for text you reuse, with headings, bullets, checkboxes, code blocks, quotes, links, pictures and files. They keep their formatting in apps that support it and paste as Markdown in plain text apps. Variables like `{date}`, `{clipboard}` or your own `{signature}` (Settings > Variables) fill in when you paste.
 - **Text formatting** (Pro): bold, colour and fonts.
+- **AI on your Mac** (Pro, Apple silicon): ask questions about your clips and notes, fix grammar, rewrite, summarize and translate. It works without sending your clips anywhere.
 - **Annotate images** (Pro): pen, highlighter, arrows, shapes, text, steps, pixelate and crop.
 - **Search text in images** (Pro), read on your Mac.
 - **Rename** any item. Images show their size.
@@ -54,13 +55,14 @@ Press **⌥⌘C**, type a word, press **Return** to paste. Clipsight saves text,
 | Backup, restore and automatic backups | | ✓ |
 | Quick notes with formatting, checklists, files and variables (`{date}`, `{signature}`) | | ✓ |
 | Hidden clips and notes | | ✓ |
+| AI on your Mac: ask your clips, translate, fix and rewrite text (Apple silicon) | | ✓ |
 | Pro themes | | ✓ |
 | Custom shortcuts | | ✓ |
 | New features | Bug fixes | ✓ |
 
 Free has no time limit. Older items are not deleted on Free: they stay saved for a year and come back when you enter a Pro key.
 
-**Pro is $19, one time, no subscription.** [Buy it on Gumroad](https://doubando.gumroad.com/l/clipsight). One key works on 3 of your Macs.
+**Pro is $19 for 2 Macs or $29 for 4 Macs, one time, no subscription.** [Buy it on Gumroad](https://doubando.gumroad.com/l/clipsight).
 
 ![Select and combine](assets/combine.png)
 
@@ -82,7 +84,7 @@ macOS 13 Ventura or later, Apple silicon or Intel.
 
 ## Privacy
 
-No account, no tracking, no server. Your history is saved on your Mac in `~/Library/Application Support/Clipsight`. Copies that password managers mark as concealed are never saved. Clipsight goes online only to check your license key and for new versions. iCloud sync (Pro) uses a folder in your own iCloud Drive.
+No account, no tracking, no server. Your history is saved on your Mac in `~/Library/Application Support/Clipsight`. Copies that password managers mark as concealed are never saved. Clipsight goes online only to check your license key, for new versions, and to download the AI model. The AI itself runs on your Mac. iCloud sync (Pro) uses a folder in your own iCloud Drive.
 
 ## Help
 
