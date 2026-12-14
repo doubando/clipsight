@@ -152,8 +152,8 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
 #csd{--b:#2f6bf0;--hl:#ffd84d;--ink:#17203a;--mute:#7b84a0;--line:#e6e9f2;max-width:900px;margin:0 auto;text-align:left;font:14px/1.45 -apple-system,BlinkMacSystemFont,Inter,"Segoe UI",Roboto,sans-serif}
 #csd *{box-sizing:border-box}
 #csd .pills{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:0 0 10px}
-#csd .pill{border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;font:600 12.5px/1 inherit;font-family:inherit;padding:7px 12px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
-#csd .pill .bar{width:22px;height:3px;border-radius:2px;background:rgba(255,255,255,.25);overflow:hidden}
+#csd .pill{border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;font:600 12.5px/1 inherit;font-family:inherit;padding:7px 10px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+#csd .pill .bar{width:14px;height:3px;border-radius:2px;background:rgba(255,255,255,.25);overflow:hidden}
 #csd .pill .bar i{display:block;height:100%;width:0;background:var(--hl)}
 #csd .pill.on{background:#fff;color:var(--ink);border-color:#fff}
 #csd .pill.on .bar{background:#e3e7f2}
@@ -260,6 +260,14 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
 #csd .tx .ck{display:flex;gap:8px}#csd .tx .ck i{flex:none;width:13px;height:13px;border:1.5px solid #9aa3bb;border-radius:4px;margin-top:4px}
 #csd .wait{color:var(--mute)}
 #csd .tx table{border-collapse:collapse;width:100%;font-size:12.5px;line-height:1.35}#csd .tx th,#csd .tx td{border:1px solid #d9deec;padding:6px 7px;text-align:left;white-space:nowrap}#csd .tx th{background:#eef2ff}
+#csd .tp{position:absolute;inset:0 0 38px;display:grid;place-items:center;background:rgba(240,243,251,.72);opacity:0;pointer-events:none;transition:opacity .4s;z-index:2}
+#csd .tp.on{opacity:1}
+#csd .tc{background:#fff;border-radius:14px;box-shadow:0 18px 44px -12px rgba(0,0,40,.4),0 0 0 1px var(--line);padding:18px 22px;display:flex;flex-direction:column;align-items:center;gap:14px;max-width:92%;text-align:center}
+#csd .tc b{font-size:15px}#csd .tc span{font-size:12px;color:var(--mute)}#csd .tc span:empty{display:none}
+#csd .tc em{font:600 12px/1 inherit;font-family:inherit;font-style:normal;background:var(--b);color:#fff;border-radius:7px;padding:7px 14px}
+#csd .sw{display:flex;gap:12px}
+#csd .sw i{width:26px;height:26px;border-radius:50%;background:var(--c);display:grid;place-items:center;font:800 13px/1 inherit;font-style:normal;color:transparent;transition:color .3s,box-shadow .3s}
+#csd .sw i.at{box-shadow:0 0 0 3px #fff,0 0 0 5.5px var(--b)}#csd .sw i.on{color:#fff}
 #csd .srcs{display:flex;flex-direction:column;gap:10px}
 @media (max-width:640px){
   #csd .bd,#csd .bd.w{grid-template-columns:minmax(0,1fr);height:auto;min-height:300px}
@@ -276,7 +284,7 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
 }
 </style>
 
-<div id="csd" role="img" aria-label="Clipsight demo: multi-word search, exact match, search inside files, editing copied text, annotating a screenshot, converting an item to a Quick Note, and AI on your Mac that answers questions from your clips, summarizes, translates, fixes grammar, rewrites and makes checklists and tables">
+<div id="csd" role="img" aria-label="Clipsight demo: multi-word search, exact match, search inside files, editing copied text, tagging one clip or everything copied from an app, annotating a screenshot, converting an item to a Quick Note, and AI on your Mac that answers questions from your clips, summarizes, translates, fixes grammar, rewrites and makes checklists and tables">
   <div class="pills" id="csd-pills"></div>
   <p class="cap" id="csd-cap"></p>
   <div class="pan" aria-hidden="true">
@@ -293,6 +301,7 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
     </div>
     <div class="ft"><span id="csd-fl"></span><span id="csd-fr"></span></div>
     <div class="menu" id="csd-menu"><div>Paste <span>↩</span></div><div>Edit Text (Rich)… <span>⌘E</span></div><div>Pin to Top <span>⌘P</span></div><div id="csd-mn">Convert to Quick Note… <span>⌘U</span></div><div>Hide (PIN protected)</div></div>
+    <div class="tp" id="csd-tp"><div class="tc"><b id="csd-tt"></b><div class="sw"><i id="csd-c0" style="--c:#e5484d">✓</i><i id="csd-c1" style="--c:#f5822a">✓</i><i id="csd-c2" style="--c:#f2c200">✓</i><i id="csd-c3" style="--c:#22a06b">✓</i><i id="csd-c4" style="--c:#2f6bf0">✓</i><i id="csd-c5" style="--c:#8b5cf6">✓</i><i id="csd-c6" style="--c:#8a90a0">✓</i></div><span id="csd-tn"></span><em>Apply ↩</em></div></div>
     <div class="toast" id="csd-toast"></div>
   </div>
 </div>
@@ -307,6 +316,7 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
     {n:'Exact match',c:'Whole word and match case, like a code editor. "rapid" and "capital" drop out.'},
     {n:'Inside files',c:'Finds words inside copied Word, Excel, PowerPoint and PDF files.'},
     {n:'Edit text',c:'Fix a typo in something you copied, then paste the corrected text.'},
+    {n:'Tags',d:18.5,c:'Color what matters: tag one clip, or everything you copy from an app.'},
     {n:'Annotate',d:10,c:'Arrows, boxes and pixelate on screenshots, right in the preview.'},
     {n:'Convert to note',d:13.5,c:'Turn a clip into a reusable Quick Note. {week} and {signature} fill in when you paste.'},
     {n:'✦ AI',d:26.7,c:'Ask your clips a question. The answer shows which clips it came from.',c2:'Summarize, translate, fix grammar, rewrite, or make a checklist or a table. The AI runs on your Mac.'}
@@ -325,7 +335,7 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
   function set(id,html){if(last[id]===html) return false; last[id]=html;$(id).innerHTML=html;return true;}
   function cls(id,c,on){$(id).classList.toggle(c,!!on);}
   function q(text,showCaret){set('q',(text?esc(text):'<span class="ph">Search clipboard history</span>')+(showCaret?'<span class="caret"></span>':''));}
-  function row(i,o){return '<div class="r'+(o.sel?' sel':'')+(o.dim?' dim':'')+'"><span class="n">'+i+'</span><span class="d" style="background:'+(o.dot||'transparent')+'"></span><div class="t"><div class="l'+(o.mono?' mono':'')+'">'+o.l+'</div>'+(o.s?'<div class="s">'+o.s+'</div>':'')+'</div><div class="m">'+(o.b?'<span class="bdg">⌕ '+o.b+'</span>':'')+'<span>'+(o.m||'')+'</span></div></div>';}
+  function row(i,o){return '<div class="r'+(o.sel?' sel':'')+(o.dim?' dim':'')+'"><span class="n">'+i+'</span><span class="d" style="background:'+(o.dot||'transparent')+(o.sel&&o.dot?';box-shadow:0 0 0 1.5px #fff':'')+'"></span><div class="t"><div class="l'+(o.mono?' mono':'')+'">'+o.l+'</div>'+(o.s?'<div class="s">'+o.s+'</div>':'')+'</div><div class="m">'+(o.b?'<span class="bdg">⌕ '+o.b+'</span>':'')+'<span>'+(o.m||'')+'</span></div></div>';}
 
   // Search scenes share one ranker
   function search(items,query,o,wide){
@@ -392,6 +402,20 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
       set('fl','<b>Edit Text</b>'); set('fr','');
       toast('Saved. Paste it anywhere with ↩',t>2.35); menu(0);
     },
+    function(t){ // tags: one clip by hand, then everything from an app, then a new copy, then the filter
+      hdr({}); q('',0); set('pv',''); toast('',0); menu(0);
+      var R='#e5484d', G='#22a06b', one=t>4.4, all=t>10.4, fresh=t>12.6, only=t>15.6, onWA=t>6.4;
+      var L=[{l:'Invoice #2041, due 15 January',s:'Mail · 5 min',dot:one?R:''},{l:'Dinner at 8, same place as last time?',s:'WhatsApp · 12 min',wa:1},{l:'kubectl get pods -n staging',s:'Terminal · 1 h',mono:1},{l:'Here is my new address: King Fahd Rd, Tower B',s:'WhatsApp · 2 h',wa:1},{l:'Cheap flights to Lisbon in December',s:'Safari · 3 h'}];
+      if(fresh){L.pop();L.unshift({l:'The keys are with the neighbour',s:'WhatsApp · now',wa:1});}
+      if(only) L=L.filter(function(x){return x.wa;});
+      var sel=only?0:(onWA?1:0)+(fresh?1:0);
+      set('rows',L.map(function(x,i){return row(i+1,{l:x.l,s:x.s,mono:x.mono,dot:x.wa&&all?G:x.dot,sel:i===sel});}).join(''));
+      var second=t>6, tick=second?t>8.8:t>2.9;
+      set('tt',second?'Tags for everything from “WhatsApp”':'Tags for this item'); set('tn',second?'New items from this source get the same color automatically.':'');
+      for(var k=0;k<7;k++){cls('c'+k,'at',k===(second?3:0)&&t>(second?8:2.2));cls('c'+k,'on',tick&&k===(second?3:0));}
+      cls('tp','on',second?t>7.2&&t<10.4:t>1.4&&t<4.4);
+      set('fl',t<6?'<kbd>⌘T</kbd> tags one clip':t<12.6?'<kbd>⇧⌘T</kbd> tags everything copied from an app':only?'<kbd>⌥4</kbd> shows only the green ones':'<span class="ok">New copies from WhatsApp are tagged too</span>'); set('fr','');
+    },
     function(t){ // annotate: the picture is built once, then only the marks change (rebuilding it on every frame flickers)
       hdr({wide:1}); q('',0);
       set('rows',row(1,{l:'Staging login',s:'1440 × 900',sel:1,dot:'#8b5cf6',m:'now · Screenshot'})+row(2,{l:'Q3 roadmap slide',s:'1920 × 1080',m:'1 h · Keynote'})+row(3,{l:'Error: connection refused on port 5432',mono:1,dot:'#e5484d',m:'2 h · Terminal'})+row(4,{l:'Chrome image',s:'1280 × 720',m:'yesterday · Chrome'}));
@@ -423,7 +447,7 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
     function(t){ // AI: ask, then writing
       hdr({ai:t<ASK}); q('',0); set('pv',''); toast('',0); menu(0);
       if(t<ASK){
-        cap2(S[6].c);
+        cap2(S[7].c);
         var qs='When is my flight to Lisbon?', s=typed(qs,t,.3,20), sent=t>2;
         var a='Your flight to Lisbon leaves on Thursday at 09:40 from Terminal 2 [1]. Online check-in opens 24 hours before [2].';
         var k=sent?typed(a,t,2.5,75):'', done=k.length===a.length;
@@ -434,7 +458,7 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
         set('fl','<b>Ask AI</b> ⌥A'); set('fr',done?'<span class="ok">Only from your clips, on this Mac</span>':'Only from your clips, on this Mac');
         return;
       }
-      cap2(S[6].c2);
+      cap2(S[7].c2);
       var u=t-ASK, n=Math.min(W.length-1,Math.floor(u/STEP)), v=u-n*STEP, w=W[n], ready=v>.55;
       set('rows','<div class="ai"><div class="acts"><span class="sp">✦</span>'+W.map(function(x,i){return '<b class="'+(i===n?'on':'')+'">'+x.n+'</b>';}).join('')+'</div>'+
         '<div class="two"><div><div class="lab2">Original</div><div class="tx">'+(w.src||(w.bad&&ready?BAD:PLAIN))+'</div></div><div><div class="lab2">Result</div><div class="tx res"'+(w.rtl&&ready?' dir="rtl" lang="ar"':'')+'>'+(ready?w.r:'<span class="wait">Writing…</span>')+'</div></div></div>'+
@@ -467,7 +491,7 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
   function render(T){
     T=((T%TOTAL)+TOTAL)%TOTAL;
     var i=S.length-1; while(T<at0[i]) i--; var lt=T-at0[i];
-    if(i!==curScene){curScene=i;last={};cap.textContent=S[i].c;pb.forEach(function(b,k){b.classList.toggle('on',k===i);b.setAttribute('aria-pressed',k===i?'true':'false');});}
+    if(i!==curScene){curScene=i;last={};cls('tp','on',false);cap.textContent=S[i].c;pb.forEach(function(b,k){b.classList.toggle('on',k===i);b.setAttribute('aria-pressed',k===i?'true':'false');});}
     pb.forEach(function(b,k){b.querySelector('i').style.width=(k<i?100:k===i?lt/S[i].d*100:0)+'%';});
     scenes[i](lt*S[i].k);
   }
