@@ -254,6 +254,7 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
 #csd .tx .bad{background:#fde0e1;border-radius:3px}#csd .tx .new{background:#d3f3e0;border-radius:3px}
 #csd .tx .ck{display:flex;gap:8px}#csd .tx .ck i{flex:none;width:13px;height:13px;border:1.5px solid #9aa3bb;border-radius:4px;margin-top:4px}
 #csd .wait{color:var(--mute)}
+#csd .tx table{border-collapse:collapse;width:100%;font-size:12.5px;line-height:1.35}#csd .tx th,#csd .tx td{border:1px solid #d9deec;padding:6px 7px;text-align:left;white-space:nowrap}#csd .tx th{background:#eef2ff}
 #csd .srcs{display:flex;flex-direction:column;gap:10px}
 @media (max-width:640px){
   #csd .bd,#csd .bd.w{grid-template-columns:minmax(0,1fr);height:auto;min-height:300px}
@@ -264,12 +265,13 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
   #csd .two{grid-template-columns:minmax(0,1fr)}
   #csd .two>div:first-child{display:none}
   #csd .tx{min-height:132px}
+  #csd .tx table{font-size:11px}#csd .tx th,#csd .tx td{padding:6px 4px}
   #csd .aib:not(.on){display:none}
   #csd .ai .abtn.x{display:none}
 }
 </style>
 
-<div id="csd" role="img" aria-label="Clipsight demo: multi-word search, exact match, search inside files, editing copied text, annotating a screenshot, converting an item to a Quick Note, and AI on your Mac that answers questions from your clips, summarizes, translates, fixes grammar, rewrites and makes checklists">
+<div id="csd" role="img" aria-label="Clipsight demo: multi-word search, exact match, search inside files, editing copied text, annotating a screenshot, converting an item to a Quick Note, and AI on your Mac that answers questions from your clips, summarizes, translates, fixes grammar, rewrites and makes checklists and tables">
   <div class="pills" id="csd-pills"></div>
   <p class="cap" id="csd-cap"></p>
   <div class="pan" aria-hidden="true">
@@ -302,7 +304,7 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
     {n:'Edit text',c:'Fix a typo in something you copied, then paste the corrected text.'},
     {n:'Annotate',d:10,c:'Arrows, boxes and pixelate on screenshots, right in the preview.'},
     {n:'Convert to note',c:'Turn a clip into a reusable Quick Note. {week} and {signature} fill in when you paste.'},
-    {n:'✦ AI',d:14.2,c:'Ask your clips a question. The answer shows which clips it came from.',c2:'Summarize, translate, fix grammar, rewrite or make a checklist. The AI runs on your Mac.'}
+    {n:'✦ AI',d:22.2,c:'Ask your clips a question. The answer shows which clips it came from.',c2:'Summarize, translate, fix grammar, rewrite, or make a checklist or a table. The AI runs on your Mac.'}
   ];
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var pills=$('pills'), cap=$('cap');
@@ -427,12 +429,12 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
       cap2(S[6].c2);
       var u=t-ASK, n=Math.min(W.length-1,Math.floor(u/STEP)), v=u-n*STEP, w=W[n], ready=v>.55;
       set('rows','<div class="ai"><div class="acts"><span class="sp">✦</span>'+W.map(function(x,i){return '<b class="'+(i===n?'on':'')+'">'+x.n+'</b>';}).join('')+'</div>'+
-        '<div class="two"><div><div class="lab2">Original</div><div class="tx">'+(w.bad&&ready?BAD:PLAIN)+'</div></div><div><div class="lab2">Result</div><div class="tx res"'+(w.rtl&&ready?' dir="rtl" lang="ar"':'')+'>'+(ready?w.r:'<span class="wait">Writing…</span>')+'</div></div></div>'+
-        '<div class="acts">'+(w.note?'<span class="abtn p">Save as Quick Note ⌘S</span><span class="abtn">Paste ↩</span><span class="abtn">Copy ⌘C</span>':'<span class="abtn p">Paste ↩</span><span class="abtn">Copy ⌘C</span><span class="abtn x">Replace Clip</span><span class="abtn">Save as New ⌘S</span>')+'</div></div>');
+        '<div class="two"><div><div class="lab2">Original</div><div class="tx">'+(w.src||(w.bad&&ready?BAD:PLAIN))+'</div></div><div><div class="lab2">Result</div><div class="tx res"'+(w.rtl&&ready?' dir="rtl" lang="ar"':'')+'>'+(ready?w.r:'<span class="wait">Writing…</span>')+'</div></div></div>'+
+        '<div class="acts">'+(w.note?'<span class="abtn p">Save as Quick Note ⌘S</span><span class="abtn">Paste ↩</span><span class="abtn">Copy ⌘C</span>':'<span class="abtn p">Paste ↩</span><span class="abtn">Copy ⌘C</span>'+(w.src?'':'<span class="abtn x">Replace Clip</span>')+'<span class="abtn">Save as New ⌘S</span>')+'</div></div>');
       set('fl','<b>'+w.n+'</b>'); set('fr','<span class="ok">Runs only on your Mac</span>');
     }
   ];
-  var ASK=5.2, STEP=1.8;
+  var ASK=5.2, STEP=2.4;
   var PLAIN='Hi all, the launch moves from Monday to Wednesday becuase the payment tests is not finished. Sara will sends the new plan tomorrow and Omar books the room.';
   var BAD=PLAIN.replace('becuase','<span class="bad">becuase</span>').replace('tests is','tests <span class="bad">is</span>').replace('sends','<span class="bad">sends</span>');
   var W=[
@@ -440,7 +442,8 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
     {n:'Translate',rtl:1,r:'مرحبًا بالجميع، تأجّل الإطلاق من الاثنين إلى الأربعاء لأن اختبارات الدفع لم تنتهِ بعد. سترسل سارة الخطة الجديدة غدًا، وسيحجز عمر القاعة.'},
     {n:'Fix Grammar',bad:1,r:'Hi all, the launch moves from Monday to Wednesday <span class="new">because</span> the payment tests <span class="new">are</span> not finished. Sara will <span class="new">send</span> the new plan tomorrow and Omar books the room.'},
     {n:'Rewrite',r:'Dear team, please note that the launch has moved from Monday to Wednesday, as the payment tests are not yet complete. Sara will send the updated plan tomorrow, and Omar will book the room.'},
-    {n:'Make Checklist',note:1,r:'<div class="ck"><i></i><span>Finish the payment tests</span></div><div class="ck"><i></i><span>Sara: send the new plan tomorrow</span></div><div class="ck"><i></i><span>Omar: book the room</span></div><div class="ck"><i></i><span>Launch on Wednesday</span></div>'}
+    {n:'Make Checklist',note:1,r:'<div class="ck"><i></i><span>Finish the payment tests</span></div><div class="ck"><i></i><span>Sara: send the new plan tomorrow</span></div><div class="ck"><i></i><span>Omar: book the room</span></div><div class="ck"><i></i><span>Launch on Wednesday</span></div>'},
+    {n:'Make Table',d:5,src:'Order A-1042: Nora, Jeddah, 2 keyboards, 1,250 SAR. A-1043 went to Omar in Riyadh, one mouse for 86 SAR. A-1047 is for Lina in Dammam, 3 cables, 132 SAR.',r:'<table><tr><th>Order</th><th>Name</th><th>City</th><th>Items</th><th>Total</th></tr><tr><td>A-1042</td><td>Nora</td><td>Jeddah</td><td>2 keyboards</td><td>1,250 SAR</td></tr><tr><td>A-1043</td><td>Omar</td><td>Riyadh</td><td>1 mouse</td><td>86 SAR</td></tr><tr><td>A-1047</td><td>Lina</td><td>Dammam</td><td>3 cables</td><td>132 SAR</td></tr></table>'}
   ];
   function refs(s){return esc(s).replace(/\[\d\]/g,function(m){return '<span class="ref">'+m+'</span>';});}
   function src(i,l,s){return '<div class="src"><span class="ref">['+i+']</span><div class="t"><div class="l">'+l+'</div><div class="s">'+s+'</div></div></div>';}
@@ -542,7 +545,7 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
           <li>Backup, restore and automatic backups</li>
           <li>Quick notes with checklists, files, code and variables like {date}</li>
           <li>Hidden clips and notes</li>
-          <li>AI that runs on your Mac: ask your clips, translate, fix and rewrite text (Apple silicon)</li>
+          <li>AI that runs on your Mac: ask your clips, translate, fix and rewrite text, make tables (Apple silicon)</li>
           <li>Pro themes</li>
           <li>Custom shortcuts</li>
           <li>New features</li>
