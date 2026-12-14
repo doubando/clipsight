@@ -268,6 +268,13 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
 #csd .sw{display:flex;gap:12px}
 #csd .sw i{width:26px;height:26px;border-radius:50%;background:var(--c);display:grid;place-items:center;font:800 13px/1 inherit;font-style:normal;color:transparent;transition:color .3s,box-shadow .3s}
 #csd .sw i.at{box-shadow:0 0 0 3px #fff,0 0 0 5.5px var(--b)}#csd .sw i.on{color:#fff}
+#csd .mc{width:13px;height:13px;vertical-align:-2px;margin-right:4px}
+#csd .sug{display:flex;align-items:center;gap:6px;height:32px;flex:none;padding:0 8px;font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden}
+#csd .sug b{font-weight:500;color:var(--ink);background:#eceef6;border-radius:999px;padding:3px 9px;transition:none}#csd .sug b.on{background:var(--b);color:#fff}
+#csd .sug i{font-style:normal;font-weight:600;color:var(--ink)}
+#csd .fchip{font:600 13px/1 -apple-system,BlinkMacSystemFont,Inter,sans-serif;background:#e6edff;color:#1f55d6;border-radius:999px;padding:6px 11px;margin-right:8px}
+#csd .dv{font-weight:600;color:#1f55d6}#csd .r.sel .dv{color:#fff}
+#csd .pro2{font:800 10px Inter,sans-serif;background:var(--hl);color:#2a2000;border-radius:5px;padding:2px 6px}
 #csd .srcs{display:flex;flex-direction:column;gap:10px}
 @media (max-width:640px){
   #csd .bd,#csd .bd.w{grid-template-columns:minmax(0,1fr);height:auto;min-height:300px}
@@ -284,7 +291,7 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
 }
 </style>
 
-<div id="csd" role="img" aria-label="Clipsight demo: multi-word search, exact match, search inside files, editing copied text, tagging one clip or everything copied from an app, annotating a screenshot, converting an item to a Quick Note, and AI on your Mac that answers questions from your clips, summarizes, translates, fixes grammar, rewrites and makes checklists and tables">
+<div id="csd" role="img" aria-label="Clipsight demo: multi-word search, filters for files or for one of your Macs, search inside files, editing copied text, tagging one clip or everything copied from an app, annotating a screenshot, converting an item to a Quick Note, and AI on your Mac that answers questions from your clips, summarizes, translates, fixes grammar, rewrites and makes checklists and tables">
   <div class="pills" id="csd-pills"></div>
   <p class="cap" id="csd-cap"></p>
   <div class="pan" aria-hidden="true">
@@ -313,7 +320,7 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
   var D=6, SLOW=.7; // seconds per scene and its speed, unless it has its own d
   var S=[
     {n:'Multi-word',c:'Type several words. Items with all of them come first, with a count of each hit.'},
-    {n:'Exact match',c:'Whole word and match case, like a code editor. "rapid" and "capital" drop out.'},
+    {n:'Filters',d:18.5,c:'Show only files with :files, or only what you copied on one of your Macs with :pc.'},
     {n:'Inside files',c:'Finds words inside copied Word, Excel, PowerPoint and PDF files.'},
     {n:'Edit text',c:'Fix a typo in something you copied, then paste the corrected text.'},
     {n:'Tags',d:18.5,c:'Color what matters: tag one clip, or everything you copy from an app.'},
@@ -356,11 +363,9 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
          {text:'kubectl rollout restart deploy/api -n prod',mono:1,dot:'#2f6bf0',m:'3 h · iTerm'},
          {text:'ssh -L 5432:db.internal:5432 bastion',mono:1,m:'yesterday · iTerm'},
          {text:'Remember: rotate the ssh keys on Friday',dot:'#e5484d',m:'3 days · Notes'}];
-  var B=[{text:'GET /api/v2/users returns 401',mono:1,dot:'#2f6bf0',m:'5 min · Terminal'},
-         {text:'Rapid prototyping workshop notes',m:'1 h · Notes'},
-         {text:'Ask the API team about rate limits',dot:'#f5a524',m:'2 h · Slack'},
-         {text:'capital-gains-2026.xlsx',m:'today · Finder'},
-         {text:'curl -s localhost:8080/api/health',mono:1,m:'yesterday · iTerm'}];
+  var MAC='<svg class="mc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>';
+  var F=[['image','images','img','picture'],['pdf','pdfs'],['word','doc','docx'],['excel','xls','xlsx','sheet'],['file','files'],['link','links','url'],['email','emails','mail'],['text','txt'],['pc','computer','device','mac'],['most'],['ask','ai']];
+  var M=[{l:'Meeting moved to Thursday at 10',d:'MacBook Air',m:'4 min · Mail'},{l:'Q3-report.docx',f:1,d:'Mac mini',m:'1 h · Finder'},{l:'ssh deploy@10.0.4.12',mono:1,d:'Work MacBook',m:'2 h · Terminal'},{l:'Invoice #2041, due 15 January',d:'Mac mini',m:'3 h · Mail'},{l:'budget-2027.xlsx',f:1,d:'Work MacBook',m:'today · Finder'},{l:'docker compose up -d',mono:1,d:'Mac mini',m:'yesterday · iTerm'},{l:'Contract-signed.pdf',f:1,d:'MacBook Air',m:'2 days · Finder'}];
   var C=[{text:'Q3-report.docx',sub:'~/Documents/Finance',inside:'Q3 revenue grew 18% to $2.4M. Revenue by region, Q3',m:'today · Finder'},
          {text:'Board deck.pptx',sub:'~/Desktop',inside:'Slide 4: revenue targets',m:'2 days · Finder'},
          {text:'Lunch on Thursday?',m:'1 h · Messages'},
@@ -376,13 +381,19 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
       set('fl',r.words.length?'<b>'+r.hits+' matches in '+r.n+' items</b>':'<b>5 items</b>'); set('fr','⌥C case · ⌥W word · ⌥R regex');
       toast('',0); menu(0);
     },
-    function(t){ // exact
-      var o={word:t>1.25,cs:t>2.2}; hdr(o);
-      var s=typed('api',t,.2,10); q(s,1); var r=search(B,s,o);
-      set('rows',r.html); set('pv','');
-      set('fl',s?'<b>'+r.hits+' matches in '+r.n+' items</b>':'<b>5 items</b>');
-      set('fr',o.cs?'<span class="ok">Whole word + Match case on</span>':o.word?'<span class="ok">Whole word on (⌥W)</span>':'⌥C case · ⌥W word · ⌥R regex');
-      toast('',0); menu(0);
+    function(t){ // filters: ":files", then ":pc" to choose a Mac
+      hdr({}); set('pv',''); toast('',0); menu(0);
+      var files=t>5&&t<8.4, mini=t>14;
+      var s=t<.8||files||mini?'':t<2.6?':':t<5?':'+typed('files',t,2.5,5):typed(':pc',t,9.2,3);
+      if(files||mini) set('q','<span class="fchip">'+(files?'Files':MAC+'Mac mini')+' ✕</span><span class="caret"></span>'); else q(s,1);
+      var strip='';
+      if(s.charAt(0)===':'){
+        if(s===':pc') strip=['MacBook Air','Mac mini','Work MacBook'].map(function(x,i){return '<b class="'+(i===(t>12?1:0)?'on':'')+'">'+MAC+x+'</b>';}).join('')+'<span>Which Mac?</span>';
+        else strip=F.filter(function(x){return x.some(function(n){return n.indexOf(s.slice(1))===0;});}).map(function(x,i){return '<b class="'+(i===0?'on':'')+'">:'+x[0]+'</b>';}).join('');
+      } else strip=files?'<span>Only files. <i>:image</i> <i>:pdf</i> <i>:link</i> work the same way.</span>':mini?'<span>Only what you copied on your <i>Mac mini</i>.</span>':'<span>Type <i>:</i> in the search box</span>';
+      var list=M.filter(function(x){return files?x.f:mini?x.d==='Mac mini':true;}).slice(0,4);
+      set('rows','<div class="sug">'+strip+'</div>'+list.map(function(x,i){return row(i+1,{l:x.l,mono:x.mono,s:'<span class="'+(mini?'dv':'')+'">'+MAC+x.d+'</span>',m:x.m,sel:i===0});}).join(''));
+      set('fl',t<8.4?'<kbd>:files</kbd> shows only files':'<kbd>:pc</kbd> or <kbd>:device</kbd> finds clips by Mac'); set('fr',t<8.4?'':'<span class="pro2">PRO</span>');
     },
     function(t){ // inside files
       var s=typed('Q3 revenue',t,.2,14); var w=s.length>=4; hdr({wide:w});
