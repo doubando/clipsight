@@ -225,6 +225,11 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
 #csd .menu div.hv{background:var(--b);color:#fff}
 #csd .menu div span{color:var(--mute);font-size:11px}#csd .menu div.hv span{color:#dbe5ff}
 #csd .var{display:inline-block;background:#e6edff;color:#1f55d6;border-radius:4px;padding:0 4px;font-weight:600}
+#csd .ed .var,#csd .res .var{transition:background .5s,color .5s;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+#csd .res{font-size:14.5px;line-height:1.6;margin-top:6px}#csd .res .var{background:transparent;color:inherit;padding:0 3px;margin:0 1px}
+#csd .res .v2{margin:3px 0 0 -3px}
+#csd .a1 .v1,#csd .a1 .res .v1{background:#ffe27a;color:#3d2f00}
+#csd .a2 .v2,#csd .a2 .res .v2{background:#bfeed3;color:#0f4a2b}
 #csd .ft{display:flex;justify-content:space-between;gap:10px;padding:9px 14px;border-top:1px solid var(--line);font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden}
 #csd .ft b{color:var(--ink)}
 #csd .ft .ok{color:#1f8f55;font-weight:600}
@@ -296,15 +301,15 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
 (function(){
   var root=document.getElementById('csd'); if(!root) return;
   var $=function(id){return document.getElementById('csd-'+id);};
-  var D=3.3; // seconds per scene, unless it has its own d
+  var D=6, SLOW=.7; // seconds per scene and its speed, unless it has its own d
   var S=[
     {n:'Multi-word',c:'Type several words. Items with all of them come first, with a count of each hit.'},
     {n:'Exact match',c:'Whole word and match case, like a code editor. "rapid" and "capital" drop out.'},
     {n:'Inside files',c:'Finds words inside copied Word, Excel, PowerPoint and PDF files.'},
     {n:'Edit text',c:'Fix a typo in something you copied, then paste the corrected text.'},
     {n:'Annotate',d:10,c:'Arrows, boxes and pixelate on screenshots, right in the preview.'},
-    {n:'Convert to note',c:'Turn a clip into a reusable Quick Note. {week} and {signature} fill in when you paste.'},
-    {n:'✦ AI',d:22.2,c:'Ask your clips a question. The answer shows which clips it came from.',c2:'Summarize, translate, fix grammar, rewrite, or make a checklist or a table. The AI runs on your Mac.'}
+    {n:'Convert to note',d:13.5,c:'Turn a clip into a reusable Quick Note. {week} and {signature} fill in when you paste.'},
+    {n:'✦ AI',d:26.7,c:'Ask your clips a question. The answer shows which clips it came from.',c2:'Summarize, translate, fix grammar, rewrite, or make a checklist or a table. The AI runs on your Mac.'}
   ];
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var pills=$('pills'), cap=$('cap');
@@ -399,18 +404,21 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
       set('fl',tool===1?'<b>Arrow</b>':tool===2?'<b>Box</b>':tool===3?'<b>Pixelate</b>':t<1?'<b>Annotate</b> ⇧⌘A':'<span class="ok">Saved. The original is kept</span>'); set('fr','⌘S save');
       toast('',0); menu(0);
     },
-    function(t){ // note
-      var notes=t>1.5; hdr({wide:1,notes:notes}); q('',0);
+    function(t){ // note: the menu, the note, then each variable with the text it becomes
+      var notes=t>3.4; hdr({wide:1,notes:notes}); q('',0);
       if(!notes){
         set('rows',row(1,{l:'Hi team, here is the report for week 50. Best regards, Sara',sel:1,dot:'#22a06b',m:'6 min · Mail'})+row(2,{l:'Meeting moved to Thursday at 10, see the agenda',m:'1 h · Mail'})+row(3,{l:'ssh -L 5432:db.internal:5432 bastion',mono:1,m:'yesterday · iTerm'})+row(4,{l:'Q3-report.docx',m:'today · Finder'}));
         set('pv','<h4>Text</h4><div class="ed">Hi team, here is the report for week 50.\nBest regards,\nSara</div><span class="chipk"><kbd>⌘.</kbd> Actions</span>');
         set('fl','<b>4 items</b>'); set('fr','⌘. actions');
       } else {
         set('rows',row(1,{l:'Weekly report greeting',s:'Hi team, here is the report for week {week}. {signature}',sel:1,dot:'#22a06b',m:'Note'})+row(2,{l:'Deploy command',s:'kubectl rollout restart deploy/{clipboard}',m:'Note'})+row(3,{l:'Meeting invite',s:'Can we meet on {date offset=+1d}?',m:'Note'})+row(4,{l:'Office address',s:'King Fahd Rd, Tower B, floor 12',dot:'#8b5cf6',m:'Note'}));
-        set('pv','<h4>Weekly report greeting</h4><div class="lab">Note</div><div class="ed">Hi team, here is the report for week <span class="var">{week}</span>.\n<span class="var">{signature}</span></div><div class="lab">Pastes as</div><div style="font-size:14.5px;line-height:1.5">Hi team, here is the report for week 50.<br>Best regards,<br>Sara</div>');
-        set('fl','<span class="ok">Converted to a Quick Note</span>'); set('fr','↩ paste · ⌘. actions');
+        set('pv','<h4>Weekly report greeting</h4><div class="lab">Note</div><div class="ed">Hi team, here is the report for week <span class="var v1">{week}</span>.\n<span class="var v2">{signature}</span></div><div id="csd-ps"><div class="lab">Pastes as</div><div class="res">Hi team, here is the report for week <span class="var v1">50</span>.<br><span class="var v2">Best regards,<br>Sara</span></div></div>');
+        var step=t<5.4?0:t<8.4?1:t<11.4?2:3;
+        fade('ps',ease(t,4.6,.6)); cls('pv','a1',step===1||step===3); cls('pv','a2',step===2||step===3);
+        set('fl',step===0?'<span class="ok">Converted to a Quick Note</span>':step===1?'<b>{week}</b> becomes this week\'s number':step===2?'<b>{signature}</b> becomes the signature you saved':'<span class="ok">Filled in each time you paste</span>');
+        set('fr',step===1||step===2?'':'↩ paste');
       }
-      menu(t>.35&&t<1.5, t>.85); toast('',0);
+      menu(t>1&&t<3.4, t>2.1); toast('',0);
     },
     function(t){ // AI: ask, then writing
       hdr({ai:t<ASK}); q('',0); set('pv',''); toast('',0); menu(0);
@@ -434,7 +442,7 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
       set('fl','<b>'+w.n+'</b>'); set('fr','<span class="ok">Runs only on your Mac</span>');
     }
   ];
-  var ASK=5.2, STEP=2.4;
+  var ASK=5.2, STEP=3.2;
   var PLAIN='Hi all, the launch moves from Monday to Wednesday becuase the payment tests is not finished. Sara will sends the new plan tomorrow and Omar books the room.';
   var BAD=PLAIN.replace('becuase','<span class="bad">becuase</span>').replace('tests is','tests <span class="bad">is</span>').replace('sends','<span class="bad">sends</span>');
   var W=[
@@ -454,14 +462,14 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
   function toast(msg,on){if(msg)set('toast',msg);cls('toast','on',on);}
   function menu(on,hv){cls('menu','on',on);cls('mn','hv',hv);}
 
-  var at0=[],TOTAL=0; S.forEach(function(s){s.d=s.d||D;at0.push(TOTAL);TOTAL+=s.d;});
+  var at0=[],TOTAL=0; S.forEach(function(s){s.k=s.d?1:SLOW;s.d=s.d||D;at0.push(TOTAL);TOTAL+=s.d;});
   var t0=performance.now(), frozen=null, curScene=-1;
   function render(T){
     T=((T%TOTAL)+TOTAL)%TOTAL;
     var i=S.length-1; while(T<at0[i]) i--; var lt=T-at0[i];
     if(i!==curScene){curScene=i;last={};cap.textContent=S[i].c;pb.forEach(function(b,k){b.classList.toggle('on',k===i);b.setAttribute('aria-pressed',k===i?'true':'false');});}
     pb.forEach(function(b,k){b.querySelector('i').style.width=(k<i?100:k===i?lt/S[i].d*100:0)+'%';});
-    scenes[i](lt);
+    scenes[i](lt*S[i].k);
   }
   function now(){return (performance.now()-t0)/1000;}
   function jump(i){
