@@ -16,27 +16,49 @@ Press **⌥⌘C**, type a word, press **Return** to paste. Clipsight saves text,
 ## Features
 
 - **Search that keeps up.** Type several words and every item with any of them shows up, best matches first, with a count of each hit. Match case, whole word and regex when you need them.
+
+  <img src="assets/feature-search.jpg" width="640" alt="Find anything you copied">
+
 - **Files and their contents.** Files copied in Finder are kept with their location. Pro also searches inside Word, Excel, PowerPoint, PDF and text files.
+
+  <img src="assets/feature-files.jpg" width="640" alt="Search inside your files">
+
 - **Large preview** with find in item and text size controls.
+
+  <img src="assets/feature-preview.jpg" width="640" alt="Read it, edit it, tag it">
+
 - **Open** any item with ⌘O: files in their app, links in the browser. **Open With**, **Share** and **Print** are Pro.
 - **Type filters.** Type `:pdf invoice` to search only PDFs. Also `:image`, `:word`, `:excel`, `:file`, `:link`, `:email` and `:text`. ⌘: clears the search.
 - **Most copied first** with ⌥0 or `:most`, for clips and notes.
-- **Filter by Mac** (Pro): type `:pc`, `:computer` or `:device` and choose a Mac to see only what you copied there.
+- **Sync between your Macs** (Pro) through your own iCloud Drive, with the Mac name on each item. Type `:pc`, `:computer` or `:device` and choose a Mac to see only what you copied there.
+
+  <img src="assets/feature-sync.jpg" width="640" alt="Sync between your Macs">
+
 - **Undo** with ⌘Z: bring back a deleted item, or undo a pin, tag, rename, combine or edit. ⇧⌘Z redoes it.
 - **Pins** for the snippets you paste every day.
 - **Colour tags.** Name them, tag by hand or tag everything from one app automatically, then filter with ⌥1 to ⌥7.
 - **Select and combine.** Tick a few items and paste them together, or merge them into one new item. With Pro, text and pictures go together into one clip or note.
+
+  <img src="assets/feature-combine.jpg" width="640" alt="Select and combine">
+
 - **Clean up text.** Remove formatting, hyperlinks or every URL before you paste.
 - **Hidden tab** (Pro) behind a 4-digit PIN for tokens, keys and private notes.
 - **Quick notes** (Pro): named notes for text you reuse, with headings, bullets, checkboxes, tables, code blocks, quotes, links, pictures and files. One-click copy buttons for user names and passwords, passwords hidden as dots, Organize Note to tidy a note in one click, ASCII art headings and @@ to insert another clip. They keep their formatting in apps that support it and paste as Markdown in plain text apps. Variables like `{date}`, `{clipboard}` or your own `{signature}` (Settings > Variables) fill in when you paste.
+
+  <img src="assets/feature-notes.jpg" width="640" alt="Quick notes">
+
 - **Text formatting** (Pro): bold, colour and fonts.
+
+  <img src="assets/feature-text.jpg" width="640" alt="Format your text">
+
 - **AI on your Mac** (Pro, Apple silicon): ask questions about your clips and notes (⌥A), including tables and the text in a note's pictures, or press ⌘I to summarize, explain, translate, fix grammar, rewrite, or make a checklist or a table. It also works on the text in pictures. It works without sending your clips anywhere.
 - **Annotate images** (Pro): pen, highlighter, arrows, shapes, text, steps, pixelate and crop.
+
+  <img src="assets/feature-annotate.jpg" width="640" alt="Annotate screenshots">
+
 - **Search text in images** (Pro), read on your Mac.
 - **Rename** any item. Images show their size.
 - **Import** your zsh or bash history, or a document split into lines.
-
-![Search inside copied files](assets/files.png)
 
 ## Free and Pro
 
@@ -64,7 +86,6 @@ Free has no time limit. Older items are not deleted on Free: they stay saved for
 
 **Pro is $19 for 2 Macs or $29 for 4 Macs, one time, no subscription.** [Buy it on Gumroad](https://doubando.gumroad.com/l/clipsight).
 
-![Select and combine](assets/combine.png)
 
 ## Install
 
