@@ -47,6 +47,18 @@ Press **⌥⌘C**, type a word, press **Return** to paste. Clipsight saves text,
 
   <img src="assets/feature-notes.jpg" width="640" alt="Quick notes">
 
+- **Bookmarks** (Pro): a tab for links, in folders inside folders with 40 icons, shown as cards with the page's picture or as a list.
+
+  <img src="docs/bookmarks-folders.gif" width="640" alt="Folders inside folders">
+
+  - **Save the page you're on** with ⌥⌘B in your browser: folder, name, description and tags, without leaving the page. ⌘D saves a copied link.
+
+    <img src="docs/bookmarks-save.gif" width="640" alt="Save the page you're on">
+
+  - **Import** from Safari, Chrome, Edge, Brave, Vivaldi, Opera, Arc, Chromium and Firefox, or from a CSV file (Raindrop, Pocket, Pinboard).
+  - **Search** finds bookmarks under your clips. Type `:bookmarks` to see only them. Ask AI reads them too.
+  - **Open Link In** opens a bookmark or a copied link in any browser on your Mac.
+
 - **Text formatting** (Pro): bold, colour and fonts.
 
   <img src="assets/feature-text.jpg" width="640" alt="Format your text">
@@ -77,6 +89,7 @@ Press **⌥⌘C**, type a word, press **Return** to paste. Clipsight saves text,
 | Backup, restore and automatic backups | | ✓ |
 | Quick notes with formatting, checklists, files and variables (`{date}`, `{signature}`) | | ✓ |
 | Hidden clips and notes | | ✓ |
+| Bookmarks, saving the browser's page, browser and CSV import | | ✓ |
 | AI on your Mac: ask your clips, translate, fix and rewrite text (Apple silicon) | | ✓ |
 | Pro themes | | ✓ |
 | Custom shortcuts | | ✓ |
