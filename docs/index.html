@@ -543,7 +543,7 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
 
 <section class="band" id="bookmarks" style="padding-top:0">
   <div class="wrap">
-    <div class="intro"><h2>Bookmarks, next to your clips</h2><p>New in 1.7.0, part of Pro. Keep the links that matter in folders, with the page’s picture, and find them from the same panel as everything you copied.</p></div>
+    <div class="intro"><h2>Bookmarks, next to your clips</h2><p>New in 1.7.0, part of Pro. Keep the links that matter in folders, with the page’s picture, and find them from the same panel as everything you copied. With iCloud sync on, they’re the same on all your Macs (1.7.1).</p></div>
     <div class="bms">
       <article class="bm">
         <picture><source media="(prefers-reduced-motion: reduce)" srcset="bookmarks-save.jpg"><img src="bookmarks-save.gif" alt="Pressing Option-Command-B in a browser, choosing a folder, adding a description and tags, and saving the page" width="1280" height="720" loading="lazy"></picture>
@@ -621,7 +621,7 @@ footer a{text-decoration:none}footer a:hover{text-decoration:underline}
           <li>Search inside files</li>
           <li>Open With, share and print</li>
           <li>Text formatting</li>
-          <li>iCloud sync between your devices, filter by Mac with :pc</li>
+          <li>iCloud sync between your devices, bookmarks included, filter by Mac with :pc</li>
           <li>Backup, restore and automatic backups</li>
           <li>Quick notes with checklists, tables, files, code and variables like {date}</li>
           <li>Hidden clips and notes</li>
@@ -719,7 +719,7 @@ const faqs = [
   ['How do I get my key into the app?','After you buy, Gumroad emails you a license key. Paste it in Clipsight > Settings > Pro and click Activate.'],
   ['Why does macOS warn me the first time?','Clipsight is not notarized by Apple yet, so macOS asks you to confirm once under Privacy & Security. After that it opens normally.'],
   ['Can I move to a new Mac?','Yes. Make a backup on the old Mac, restore it on the new one, and enter the same key. One key works on 2 Macs, or on 4 with the 4-Mac license. If you run out, reply to your receipt email and the key will be reset.'],
-  ['Can I bring my bookmarks?','Yes, with Pro. Import them from Safari, Chrome, Edge, Brave, Vivaldi, Opera, Arc, Chromium or Firefox, or from a CSV file. Your browser’s own bookmarks are only read, never changed. Safari needs Full Disk Access. Bookmarks are part of backups, but don’t sync through iCloud yet.'],
+  ['Can I bring my bookmarks?','Yes, with Pro. Import them from Safari, Chrome, Edge, Brave, Vivaldi, Opera, Arc, Chromium or Firefox, or from a CSV file. Your browser’s own bookmarks are only read, never changed. Safari needs Full Disk Access. Bookmarks are part of backups, and from 1.7.1 they sync between your Macs through your own iCloud Drive.'],
   ['Where is my data?','In ~/Library/Application Support/Clipsight on your Mac, as an SQLite file and image files. Sync, when on, adds a Clipsight folder in your iCloud Drive.']
 ];
 document.getElementById('faqs').innerHTML = faqs.map(([q,a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('');
