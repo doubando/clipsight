@@ -106,7 +106,7 @@ Free has no time limit. Older items are not deleted on Free: they stay saved for
 1. Download **Clipsight-x.y.z.dmg** from [Releases](https://github.com/doubando/clipsight/releases/latest) and drag Clipsight into Applications.
 2. Open Clipsight. macOS says it can't check the app for malicious software. Click **Done**.
 3. Open **System Settings > Privacy & Security**, scroll down to the message about Clipsight and click **Open Anyway**. You only do this once. macOS asks because Clipsight is not notarized by Apple yet.
-4. To paste straight into other apps, allow Clipsight in **System Settings > Privacy & Security > Accessibility**.
+4. To paste straight into other apps, allow Clipsight in **System Settings > Privacy & Security > System & App Protection Override** (called Device Control and Data Access in macOS 27.0 to 27.2, and Accessibility before macOS 27). Allow it again after each update.
 5. Press **⌥⌘C**.
 
 To activate Pro, open **Clipsight > Settings > Pro**, paste the key from your Gumroad receipt and click **Activate**.
@@ -123,6 +123,6 @@ No account, no tracking, no server. Your history is saved on your Mac in `~/Libr
 
 ## Help
 
-Found a bug or have an idea? [Open an issue](https://github.com/doubando/clipsight/issues). With Pro, you can also reply to your Gumroad receipt email. Settings > Support saves a diagnostics report you can attach. It has no clips, notes, passwords or license keys, but anything you attach to an issue is public.
+Found a bug or have an idea? [Open an issue](https://github.com/doubando/clipsight/issues). With Pro, use **Email Report…** in Settings > Support (from 1.7.2), or reply to your Gumroad receipt email. Settings > Support also saves a diagnostics report you can attach. It has no clips, notes, passwords or license keys, but anything you attach to an issue is public.
 
 This repository holds releases and the website. The source code is not public.
