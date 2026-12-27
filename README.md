@@ -30,7 +30,7 @@ Press **⌥⌘C**, type a word, press **Return** to paste. Clipsight saves text,
 - **Open** any item with ⌘O: files in their app, links in the browser. **Open With**, **Share** and **Print** are Pro.
 - **Type filters.** Type `:pdf invoice` to search only PDFs. Also `:image`, `:word`, `:excel`, `:file`, `:link`, `:email` and `:text`. ⌘: clears the search.
 - **Most copied first** with ⌥0 or `:most`, for clips and notes.
-- **Sync between your Macs** (Pro) through your own iCloud Drive, with the Mac name on each item. Type `:pc`, `:computer` or `:device` and choose a Mac to see only what you copied there. Bookmarks sync too, from 1.7.1.
+- **Sync between your Macs** (Pro) through your own private iCloud, with the Mac name on each item. From 1.7.5 it works in the background, without iCloud Drive. Every Mac needs 1.7.5 or later, because it doesn't sync with older versions. Type `:pc`, `:computer` or `:device` and choose a Mac to see only what you copied there. Bookmarks sync too, from 1.7.1.
 
   <img src="assets/feature-sync.jpg" width="640" alt="Sync between your Macs">
 
@@ -43,7 +43,7 @@ Press **⌥⌘C**, type a word, press **Return** to paste. Clipsight saves text,
 
 - **Clean up text.** Remove formatting, hyperlinks or every URL before you paste.
 - **Hidden tab** (Pro) behind a 4-digit PIN for tokens, keys and private notes.
-- **Quick notes** (Pro): named notes for text you reuse, with headings, bullets, checkboxes, tables, code blocks, quotes, links, pictures and files. One-click copy buttons for user names and passwords, passwords hidden as dots, Organize Note to tidy a note in one click, ASCII art headings and @@ to insert another clip. They keep their formatting in apps that support it and paste as Markdown in plain text apps. Variables like `{date}`, `{clipboard}` or your own `{signature}` (Settings > Variables) fill in when you paste.
+- **Quick notes** (Pro): named notes for text you reuse, with headings, bullets, checkboxes, tables, code blocks, quotes, links, pictures and files (with a button to save them to Downloads, from 1.7.5). One-click copy buttons for user names and passwords, passwords hidden as dots, Organize Note to tidy a note in one click, ASCII art headings and @@ to insert another clip. They keep their formatting in apps that support it and paste as Markdown in plain text apps. Variables like `{date}`, `{clipboard}` or your own `{signature}` (Settings > Variables) fill in when you paste.
 
   <img src="assets/feature-notes.jpg" width="640" alt="Quick notes">
 
@@ -57,7 +57,7 @@ Press **⌥⌘C**, type a word, press **Return** to paste. Clipsight saves text,
 
   - **Import** from Safari, Chrome, Edge, Brave, Vivaldi, Opera, Arc, Chromium and Firefox, or from a CSV file (Raindrop, Pocket, Pinboard).
   - **Search** finds bookmarks under your clips. Type `:bookmarks` to see only them. Ask AI reads them too.
-  - **Syncs between your Macs** through your own iCloud Drive: links, folders, descriptions and tags. Needs 1.7.1 on each Mac.
+  - **Syncs between your Macs** through your own private iCloud: links, folders, descriptions and tags. Needs 1.7.5 on each Mac.
   - **Open Link In** opens a bookmark or a copied link in any browser on your Mac.
 
 - **Text formatting** (Pro): bold, colour and fonts.
@@ -86,7 +86,7 @@ Press **⌥⌘C**, type a word, press **Return** to paste. Clipsight saves text,
 | Search inside files | | ✓ |
 | Open With, share and print | | ✓ |
 | Text formatting | | ✓ |
-| iCloud sync between your devices, bookmarks included, filter by Mac | | ✓ |
+| iCloud sync between your Macs, bookmarks included, filter by Mac | | ✓ |
 | Backup, restore and automatic backups | | ✓ |
 | Quick notes with formatting, checklists, files and variables (`{date}`, `{signature}`) | | ✓ |
 | Hidden clips and notes | | ✓ |
@@ -120,7 +120,7 @@ macOS 13 Ventura or later, Apple silicon or Intel.
 
 ## Privacy
 
-No account, no tracking, no server. Your history is saved on your Mac in `~/Library/Application Support/Clipsight`. Copies that password managers mark as concealed are never saved. Clipsight goes online only to check your license key, for new versions, and to download the AI model. The AI itself runs on your Mac. iCloud sync (Pro) uses a folder in your own iCloud Drive.
+No account, no tracking, no server. Your history is saved on your Mac in `~/Library/Application Support/Clipsight`. Copies that password managers mark as concealed are never saved. Clipsight goes online only to check your license key, for new versions, and to download the AI model. The AI itself runs on your Mac. iCloud sync (Pro), when on, keeps an encrypted copy in your own private iCloud.
 
 ## Help
 
