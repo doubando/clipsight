@@ -5,7 +5,7 @@
 <p align="center">Clipboard history for the Mac menu bar. Everything you copy, kept and found again in a second.</p>
 
 <p align="center">
-  <a href="https://github.com/doubando/clipsight/releases/latest"><b>Download for free</b></a> ·
+  <a href="https://github.com/doubando/clipsight/releases/latest"><b>Try Pro free for 10 days</b></a> ·
   <a href="https://doubando.gumroad.com/l/clipsight"><b>Buy Pro ($19, one time)</b></a>
 </p>
 
@@ -95,6 +95,8 @@ Press **⌥⌘C**, type a word, press **Return** to paste. Clipsight saves text,
 | Pro themes | | ✓ |
 | Custom shortcuts | | ✓ |
 | New features | Bug fixes | ✓ |
+
+**10 days of Pro, free:** from 1.7.4, every Pro feature is on for the first 10 days on each Mac, with no key or card. Then Clipsight goes on as the free app until you enter a Pro key.
 
 Free has no time limit. Older items are not deleted on Free: they stay saved for a year and come back when you enter a Pro key.
 
