@@ -112,7 +112,7 @@ Free has no time limit. Older items are not deleted on Free: they stay saved for
 
 To activate Pro, open **Clipsight > Settings > Pro**, paste the key from your Gumroad receipt and click **Activate**.
 
-Clipsight checks this page for new versions (Settings > General > Updates).
+Clipsight checks this page for new versions (Settings > Updates).
 
 ## Requirements
 
@@ -121,6 +121,10 @@ macOS 13 Ventura or later, Apple silicon or Intel.
 ## Privacy
 
 No account, no tracking, no server. Your history is saved on your Mac in `~/Library/Application Support/Clipsight`. Copies that password managers mark as concealed are never saved. Clipsight goes online only to check your license key, for new versions, and to download the AI model. The AI itself runs on your Mac. iCloud sync (Pro), when on, keeps an encrypted copy in your own private iCloud.
+
+## Documentation
+
+The [Clipsight documentation](documentation/README.md) explains every feature, with pictures.
 
 ## Help
 
