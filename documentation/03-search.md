@@ -15,6 +15,10 @@ Open the panel and type. The best matches come first and the words you typed are
 | ⌥W | ab | Whole words only |
 | ⌥R | .* | Regular expression |
 
+## Bookmarks in the results (Pro)
+
+When you search in Recent or Notes, your **3 best matching bookmarks** show above the clips. The first clip stays selected, so ↩ still pastes it. Press ↑ to reach the bookmarks, and type `:bm` to see all the matches.
+
 ## Filter by type
 
 Type **:** to see the filters, then choose one. You can use several together, and type words after them.

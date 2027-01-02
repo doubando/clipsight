@@ -1,6 +1,6 @@
 # Clipsight documentation
 
-This guide explains every feature of Clipsight **1.7.5**, the clipboard history app for Mac. Features marked **Pro** need a Pro license or the 10-day trial. Everything else is free.
+This guide explains every feature of Clipsight **1.7.6**, the clipboard history app for Mac. Features marked **Pro** need a Pro license or the 10-day trial. Everything else is free.
 
 ![The history with the large preview](images/clipsight-copy-0004.png)
 *Image 0004: The history with the large preview*

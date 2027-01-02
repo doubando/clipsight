@@ -34,6 +34,8 @@ Press **⌥⌘C**, type a word, press **Return** to paste. Clipsight saves text,
 
   <img src="assets/feature-sync.jpg" width="640" alt="Sync between your Macs">
 
+- **Password apps stay out.** What you copy in 1Password, Apple Passwords, Keychain Access and other password apps is not saved (from 1.7.6, Free and Pro). Add your own apps in Settings. It goes by the app you copy in, so copies from a browser extension, an iPhone or another Mac are not blocked.
+- **Introduction** (1.7.6): press ⌥⌘C and Clipsight shows you around, one part at a time. Skip it whenever you like.
 - **Undo** with ⌘Z: bring back a deleted item, or undo a pin, tag, rename, combine or edit. ⇧⌘Z redoes it.
 - **Pins** for the snippets you paste every day.
 - **Colour tags.** Name them, tag by hand or tag everything from one app automatically, then filter with ⌥1 to ⌥7.
@@ -43,7 +45,7 @@ Press **⌥⌘C**, type a word, press **Return** to paste. Clipsight saves text,
 
 - **Clean up text.** Remove formatting, hyperlinks or every URL before you paste.
 - **Hidden tab** (Pro) behind a 4-digit PIN for tokens, keys and private notes.
-- **Quick notes** (Pro): named notes for text you reuse, with headings, bullets, checkboxes, tables, code blocks, quotes, links, pictures and files (with a button to save them to Downloads, from 1.7.5). One-click copy buttons for user names and passwords, passwords hidden as dots, Organize Note to tidy a note in one click, ASCII art headings and @@ to insert another clip. They keep their formatting in apps that support it and paste as Markdown in plain text apps. Variables like `{date}`, `{clipboard}` or your own `{signature}` (Settings > Variables) fill in when you paste.
+- **Quick notes** (Pro): named notes for text you reuse, with headings, bullets, checkboxes, tables, code blocks, quotes, links, pictures and files (with a button to save them to Downloads, from 1.7.5). One-click copy buttons for user names and passwords, passwords hidden as dots, Organize Note to tidy a note in one click, ASCII art headings and @@ to insert another clip (also when you edit a clip, from 1.7.6). They keep their formatting in apps that support it and paste as Markdown in plain text apps. Variables like `{date}`, `{clipboard}` or your own `{signature}` (Settings > Variables) fill in when you paste.
 
   <img src="assets/feature-notes.jpg" width="640" alt="Quick notes">
 
@@ -56,7 +58,7 @@ Press **⌥⌘C**, type a word, press **Return** to paste. Clipsight saves text,
     <img src="docs/bookmarks-save.gif" width="640" alt="Save the page you're on">
 
   - **Import** from Safari, Chrome, Edge, Brave, Vivaldi, Opera, Arc, Chromium and Firefox, or from a CSV file (Raindrop, Pocket, Pinboard).
-  - **Search** finds bookmarks under your clips. Type `:bookmarks` to see only them. Ask AI reads them too.
+  - **Search** finds bookmarks under your clips. From 1.7.6, the 3 best matches show above the clips. Type `:bookmarks` to see them all. Ask AI reads them too.
   - **Syncs between your Macs** through your own private iCloud: links, folders, descriptions and tags. Needs 1.7.5 on each Mac.
   - **Open Link In** opens a bookmark or a copied link in any browser on your Mac.
 
@@ -82,6 +84,7 @@ Press **⌥⌘C**, type a word, press **Return** to paste. Clipsight saves text,
 | Plain text editing, rename, combine, save to file | ✓ | ✓ |
 | Open items, typed filters like `:pdf`, undo and redo | ✓ | ✓ |
 | Updates | ✓ | ✓ |
+| Leave out copies from password apps | ✓ | ✓ |
 | Search text and annotate images | | ✓ |
 | Search inside files | | ✓ |
 | Open With, share and print | | ✓ |
@@ -120,7 +123,7 @@ macOS 13 Ventura or later, Apple silicon or Intel.
 
 ## Privacy
 
-No account, no tracking, no server. Your history is saved on your Mac in `~/Library/Application Support/Clipsight`. Copies that password managers mark as concealed are never saved. Clipsight goes online only to check your license key, for new versions, and to download the AI model. The AI itself runs on your Mac. iCloud sync (Pro), when on, keeps an encrypted copy in your own private iCloud.
+No account, no tracking, no server. Your history is saved on your Mac in `~/Library/Application Support/Clipsight`. Copies that password managers mark as concealed are never saved, and from 1.7.6 neither is what you copy in password apps (browser extensions, iPhone and other Macs are not covered). Clipsight goes online only to check your license key, for new versions, and to download the AI model. The AI itself runs on your Mac. iCloud sync (Pro), when on, keeps an encrypted copy in your own private iCloud.
 
 ## Documentation
 

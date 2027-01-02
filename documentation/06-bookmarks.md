@@ -1,6 +1,6 @@
 # Bookmarks (Pro)
 
-The Bookmarks tab keeps links in folders, as cards or as a list. You can search them with the rest of your history.
+The Bookmarks tab keeps links in folders, as cards or as a list. You can search them with the rest of your history: the [3 best matches](03-search.md#bookmarks-in-the-results-pro) show above your clips.
 
 ![Bookmarks as cards](images/clipsight-copy-0026.png)
 *Image 0026: Bookmarks as cards*

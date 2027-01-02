@@ -5,6 +5,7 @@
 | History | Last 30 days | Unlimited |
 | Search, filters, tags, pins, preview | ✓ | ✓ |
 | Rename, plain text edit, combine text, save to file, undo | ✓ | ✓ |
+| Leave out copies from password apps | ✓ | ✓ |
 | Updates | Bug fixes | Bug fixes and new features |
 | Search in files and pictures | | ✓ |
 | Notes, variables, bookmarks, hidden items | | ✓ |

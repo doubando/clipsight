@@ -17,6 +17,12 @@ Open Settings with **⌘,** in the panel, the gear button, or the menu bar menu.
 | Open history at | Last position, Center or Near the mouse. **Reset Position** puts it back. |
 | Full Disk Access | Optional. Stops macOS asking about Downloads, Desktop and Documents. Needed to import from Safari. |
 
+**Show Introduction Again** replays the [introduction](01-getting-started.md#the-introduction), and **Open Documentation** opens this guide.
+
+## Password apps
+
+In **Settings > General > Password apps**, Clipsight leaves out what you copy in [password apps](14-privacy-and-help.md#password-apps). It is on by default.
+
 ## Appearance
 
 ![Settings, Appearance](images/clipsight-copy-0041.png)

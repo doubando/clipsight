@@ -15,7 +15,7 @@ These two parts of macOS need a real screenshot. A grey placeholder is in their 
 
 | Image | File | Shows | Page |
 |---|---|---|---|
-| 0001 | [`clipsight-copy-0001.png`](clipsight-copy-0001.png) | The introduction | [01-getting-started.md](../01-getting-started.md) |
+| 0001 | [`clipsight-copy-0001.png`](clipsight-copy-0001.png) | The welcome card | [01-getting-started.md](../01-getting-started.md) |
 | 0002 | [`clipsight-copy-0002.png`](clipsight-copy-0002.png) | The paste permission in System Settings | [01-getting-started.md](../01-getting-started.md) |
 | 0003 | [`clipsight-copy-0003.png`](clipsight-copy-0003.png) | The Clipsight menu in the menu bar | [01-getting-started.md](../01-getting-started.md) |
 | 0004 | [`clipsight-copy-0004.png`](clipsight-copy-0004.png) | The history with the large preview | [02-history-panel.md](../02-history-panel.md) |
@@ -65,5 +65,7 @@ These two parts of macOS need a real screenshot. A grey placeholder is in their 
 | 0048 | [`clipsight-copy-0048.png`](clipsight-copy-0048.png) | Settings, Pro | [13-free-and-pro.md](../13-free-and-pro.md) |
 | 0049 | [`clipsight-copy-0049.png`](clipsight-copy-0049.png) | Settings, Support | [14-privacy-and-help.md](../14-privacy-and-help.md) |
 | 0050 | [`clipsight-copy-0050.png`](clipsight-copy-0050.png) | An older item on Free | [13-free-and-pro.md](../13-free-and-pro.md) |
+| 0051 | [`clipsight-copy-0051.png`](clipsight-copy-0051.png) | The introduction explains the tabs | [01-getting-started.md](../01-getting-started.md) |
+| 0052 | [`clipsight-copy-0052.png`](clipsight-copy-0052.png) | Settings, Password apps | [14-privacy-and-help.md](../14-privacy-and-help.md) |
 
 All clips, names and addresses in the pictures are made up.

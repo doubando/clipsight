@@ -52,6 +52,8 @@ Press **⌘E** to change the text of an item. Pro has bold, colours, links and o
 ![Editing formatted text](images/clipsight-copy-0017.png)
 *Image 0017: Editing formatted text*
 
+Type **@@** to put a recent clip or note into the text.
+
 If you close the panel while editing, your changes are kept. Next time you see "Restored unsaved changes", with **Discard** if you don't want them.
 
 ## Rename

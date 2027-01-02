@@ -11,10 +11,21 @@ Clipsight needs macOS 13 or later and runs on Apple silicon and Intel Macs. AI n
 
 ## The introduction
 
-The first time, a short introduction shows the main keys. To see it again, go to **Settings > General > Show Introduction Again**.
+The first time you open Clipsight, a card asks you to press **⌥⌘C**. Press the keys to open your history, or click **Open Clipsight**.
 
-![The introduction](images/clipsight-copy-0001.png)
-*Image 0001: The introduction*
+![The welcome card](images/clipsight-copy-0001.png)
+*Image 0001: The welcome card*
+
+The introduction then highlights one part of the panel at a time: search, the list, pasting, the tabs, actions, the paste permission if it is still off, and this documentation. At the tabs, press **⇥** to move through them yourself.
+
+- Press ↩ or click **Done** to go on.
+- Press **esc**, **✕** or **Skip Introduction** to end it.
+- If your history is empty, the list shows example clips. They are never saved.
+
+![The introduction explains the tabs](images/clipsight-copy-0051.png)
+*Image 0051: The introduction explains the tabs*
+
+To see it again, go to **Settings > General > Show Introduction Again**.
 
 ## Let Clipsight paste for you
 
@@ -48,6 +59,7 @@ Clipsight lives in the menu bar and has no Dock icon. Its menu has:
 | Import Bookmarks from Browsers… | See [Bookmarks](06-bookmarks.md#import-from-browsers) |
 | Import Bookmarks from CSV… | See [Bookmarks](06-bookmarks.md#import-from-a-csv-file) |
 | Settings… | Opens [Settings](11-settings.md) |
+| Documentation | Opens this guide in your browser |
 | Report a Problem… | Opens the Support tab |
 | Check for Updates… | Looks for a new version now |
 | Upgrade to Pro… | Shows the Pro tab. During the trial it shows the days left. Hidden once you have a license. |
